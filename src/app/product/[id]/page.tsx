@@ -20,7 +20,7 @@ async function ProductById({
 }) {
   const { id: productId } = await params;
 
-  console.log("productId", productId);
+
 
   return <ProductContent productId={productId} />;
 }
