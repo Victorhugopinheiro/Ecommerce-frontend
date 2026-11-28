@@ -32,10 +32,15 @@ type ProductContentProps = {
   productId: string;
 };
 
-function getGalleryImages(product?: {
+type GalleryItem =
+  | { kind: "image"; src: string }
+  | { kind: "video"; src: string };
+
+function getGalleryItems(product?: {
   image?: unknown[];
   models?: { image?: string }[];
-}): string[] {
+  video?: { url?: string; placement?: string };
+}): GalleryItem[] {
   if (!product) {
     return [];
   }
@@ -47,7 +52,15 @@ function getGalleryImages(product?: {
     .map((model) => model.image)
     .filter((image): image is string => Boolean(image));
 
-  return [...new Set([...showcaseImages, ...modelImages])];
+  const items: GalleryItem[] = [
+    ...new Set([...showcaseImages, ...modelImages]),
+  ].map((src) => ({ kind: "image", src }));
+
+  if (product.video?.placement === "gallery" && product.video.url) {
+    items.push({ kind: "video", src: product.video.url });
+  }
+
+  return items;
 }
 
 export function ProductContent({ productId }: ProductContentProps) {
@@ -83,8 +96,9 @@ export function ProductContent({ productId }: ProductContentProps) {
   const [sizeSelected, setSizeSelected] = useState("")
   const [quantity, setQuantity] = useState(1)
 
-  const galleryImages = getGalleryImages(product);
-  const mainImage = selectedImage || galleryImages[0] || "";
+  const galleryItems = getGalleryItems(product);
+  const selectedItem =
+    galleryItems.find((item) => item.src === selectedImage) ?? galleryItems[0];
 
 
   const price = product?.price ?? product?.models?.[0]?.price ?? 0;
@@ -100,7 +114,7 @@ export function ProductContent({ productId }: ProductContentProps) {
       return;
     }
 
-    setSelectedImage(getGalleryImages(product)[0] || "");
+    setSelectedImage(getGalleryItems(product)[0]?.src || "");
     setSizeSelected("");
     setQuantity(1);
   }, [product]);
@@ -126,36 +140,58 @@ export function ProductContent({ productId }: ProductContentProps) {
         <div className="flex flex-col gap-10 py-10 lg:flex-row">
           <div className="flex min-w-0 flex-1 flex-col gap-3 lg:flex-row  lg:items-start max-w-190 rounded-lg">
             <div className="order-2 flex gap-2 overflow-x-auto lg:order-1 lg:max-h-[640px] lg:w-24 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
-              {galleryImages.map((image, index) => (
+              {galleryItems.map((item, index) => (
                 <button
                   type="button"
-                  key={image}
-                  onClick={() => setSelectedImage(image)}
-                  aria-label={`Ver foto ${index + 1} de ${product.name}`}
-                  aria-pressed={selectedImage === image}
-                  className={`relative size-16 shrink-0 overflow-hidden rounded-lg border transition-colors lg:size-24 ${selectedImage === image ? "border-black" : "border-gray-200 hover:border-gray-400"}`}
+                  key={item.src}
+                  onClick={() => setSelectedImage(item.src)}
+                  aria-label={
+                    item.kind === "video"
+                      ? `Ver vídeo de ${product.name}`
+                      : `Ver foto ${index + 1} de ${product.name}`
+                  }
+                  aria-pressed={selectedItem?.src === item.src}
+                  className={`relative size-16 shrink-0 overflow-hidden rounded-lg border transition-colors lg:size-24 ${selectedItem?.src === item.src ? "border-black" : "border-gray-200 hover:border-gray-400"}`}
                 >
-                  <Image
-                    fill
-                    src={image}
-                    alt=""
-                    sizes="(max-width: 1023px) 64px, 96px"
-                    className="object-cover"
-                  />
+                  {item.kind === "video" ? (
+                    <video
+                      src={item.src}
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className="pointer-events-none h-full w-full object-cover"
+                    />
+                  ) : (
+                    <Image
+                      fill
+                      src={item.src}
+                      alt=""
+                      sizes="(max-width: 1023px) 64px, 96px"
+                      className="object-cover"
+                    />
+                  )}
                 </button>
               ))}
             </div>
 
             <div className="relative order-1 aspect-square w-full overflow-hidden bg-neutral-50 lg:order-2 lg:max-w-160">
-              {mainImage ? (
+              {selectedItem?.kind === "video" ? (
+                <video
+                  key={selectedItem.src}
+                  src={selectedItem.src}
+                  controls
+                  playsInline
+                  className="h-full w-full object-contain"
+                />
+              ) : selectedItem ? (
                 <Image
-                  key={mainImage}
+                  key={selectedItem.src}
                   fill
-                  src={mainImage}
+                  src={selectedItem.src}
                   alt={product.name}
                   sizes="(max-width: 1023px) 100vw, (max-width: 1600px) 40vw, 640px"
                   className="object-contain"
-                  {...(mainImage === galleryImages[0]
+                  {...(selectedItem.src === galleryItems[0]?.src
                     ? { preload: true }
                     : { loading: "eager" as const })}
                 />
@@ -319,6 +355,26 @@ export function ProductContent({ productId }: ProductContentProps) {
             </div>
           </div>
         </div>
+
+        {(product.description || product.video?.placement === "description") && (
+          <section className="w-full max-w-190 space-y-4 pb-10">
+            <h2 className="text-lg font-semibold text-gray-900">Descrição</h2>
+            {product.description ? (
+              <p className="whitespace-pre-line text-sm leading-6 text-gray-700">
+                {product.description}
+              </p>
+            ) : null}
+            {product.video?.placement === "description" && product.video.url ? (
+              <video
+                src={product.video.url}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-video w-full rounded-2xl bg-black"
+              />
+            ) : null}
+          </section>
+        )}
 
         <div className="w-full max-w-190  ">
 
