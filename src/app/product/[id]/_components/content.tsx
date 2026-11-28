@@ -19,37 +19,14 @@ import {
 
 
 import quality_icon from "../../../../../public/quality_icon.png";
-import profile_icon from "../../../../../public/profile_icon.png";
 import { ShopContext } from "../../../../context/ShopContext";
 import RelatedProducts from "./RelatedProducts";
+import { CustomerReviews } from "./customer-reviews";
 
-import { Card, CardContent } from "@/components/ui/card"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel"
 import Image from "next/image";
 import { useProductDetail } from "@/hooks/ProductDetail";
 import { useGettingReviewsHook } from "@/hooks/gettingReviews";
 import { Button } from "@/components/ui/button";
-
-function formatReviewDate(timestamp?: number) {
-  if (timestamp == null || !Number.isFinite(timestamp)) {
-    return "";
-  }
-
-  const milliseconds = timestamp < 1_000_000_000_000 ? timestamp * 1000 : timestamp;
-  const date = new Date(milliseconds);
-
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-
-  return new Intl.DateTimeFormat("pt-BR").format(date);
-}
 
 type ProductContentProps = {
   productId: string;
@@ -74,7 +51,7 @@ function getGalleryImages(product?: {
 }
 
 export function ProductContent({ productId }: ProductContentProps) {
-  
+
 
 
 
@@ -116,7 +93,7 @@ export function ProductContent({ productId }: ProductContentProps) {
   const originalPrice = Number((sellingPrice * 1.25).toFixed(2));
   const discountPercent =
     originalPrice > 0 ? Math.round((1 - sellingPrice / originalPrice) * 100) : 0;
- 
+
 
   useEffect(() => {
     if (!product) {
@@ -147,7 +124,7 @@ export function ProductContent({ productId }: ProductContentProps) {
       <main data-product-id={productId} />
       <div className="flex flex-col container mx-auto border-t-2 border-gray-200">
         <div className="flex flex-col gap-10 py-10 lg:flex-row">
-          <div className="flex min-w-0 flex-1 flex-col gap-3 lg:flex-row lg:items-start">
+          <div className="flex min-w-0 flex-1 flex-col gap-3 lg:flex-row  lg:items-start max-w-190 rounded-lg">
             <div className="order-2 flex gap-2 overflow-x-auto lg:order-1 lg:max-h-[640px] lg:w-24 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
               {galleryImages.map((image, index) => (
                 <button
@@ -169,7 +146,7 @@ export function ProductContent({ productId }: ProductContentProps) {
               ))}
             </div>
 
-            <div className="relative order-1 aspect-square w-full overflow-hidden bg-neutral-50 lg:order-2 lg:max-w-[640px]">
+            <div className="relative order-1 aspect-square w-full overflow-hidden bg-neutral-50 lg:order-2 lg:max-w-160">
               {mainImage ? (
                 <Image
                   key={mainImage}
@@ -343,95 +320,9 @@ export function ProductContent({ productId }: ProductContentProps) {
           </div>
         </div>
 
-        <div className="mb-10 relative ">
-          {isLoadingReviews ? (
-            <p className="px-4 py-8 text-center text-sm text-gray-500">Carregando avaliações...</p>
-          ) : reviews.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-gray-500">Ainda não há avaliações para este produto.</p>
-          ) : (
-            <Carousel
-              opts={{
-                align: "start",
-              }}
-              className="relative max-w-full px-8 md:px-12"
-            >
+        <div className="w-full max-w-190  ">
 
-
-              <CarouselContent className="-ml-5">
-                {reviews.map((review) => {
-                  const reviewDate = formatReviewDate(review.date) || formatReviewDate(
-                    review.createdAt ? Date.parse(review.createdAt) : undefined,
-                  );
-                  const avatar = review.userImage || profile_icon.src;
-
-                  return (
-                    <CarouselItem key={review._id} className="basis-full pl-5 md:basis-1/2">
-                      <Card
-                        size="sm"
-                        className="h-full gap-0 overflow-hidden rounded-2xl border border-gray-200 bg-white py-0 shadow-[0_1px_8px_rgba(0,0,0,0.06)] ring-0"
-                      >
-                        <CardContent className="flex h-full min-h-80 flex-col p-4">
-                          <div className="flex items-start justify-between gap-4">
-                            <div className="flex items-center gap-0.5 text-black">
-                              {Array.from({ length: 5 }).map((_, index) => (
-                                <Star key={index} className="size-4 fill-current" />
-                              ))}
-                            </div>
-                            <span className="text-sm text-gray-400">{reviewDate}</span>
-                          </div>
-
-                          <div className="mt-2 flex items-center gap-2">
-                            <div className="relative flex size-10 items-center justify-center overflow-hidden rounded-lg bg-gray-100 text-gray-700">
-                              <Image className="size-7 object-cover" src={avatar} alt="" width={28} height={28} />
-                            </div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <p className="text-base font-medium text-gray-900">{review.userName}</p>
-                              <span className="rounded-full bg-black px-2 py-0.5 text-xs font-semibold text-white">
-                                Verificado
-                              </span>
-                            </div>
-                          </div>
-
-                          {review.platform ? (
-                            <p className="mt-1 ml-12 text-sm text-gray-500">{review.platform}</p>
-                          ) : null}
-
-                          <p className="mt-4 text-base leading-7 text-gray-600">{review.message}</p>
-
-                          {review.mediaUrl && review.mediaType === "image" ? (
-                            <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-xl">
-                              <Image
-                                fill
-                                src={review.mediaUrl}
-                                alt={`Mídia enviada por ${review.userName}`}
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                                className="object-cover"
-                              />
-                            </div>
-                          ) : null}
-                        </CardContent>
-                      </Card>
-                    </CarouselItem>
-                  );
-                })}
-              </CarouselContent>
-
-              <CarouselPrevious
-                variant="default"
-                className="border-0 left-0 absolute bg-transparent text-gray-400 shadow-none hover:bg-transparent hover:text-gray-700"
-                aria-label="Ver avaliações anteriores"
-              />
-
-              <CarouselNext
-                variant="default"
-                className=" bg-transparent right-0 absolute text-gray-400 shadow-none hover:bg-transparent hover:text-gray-700"
-                aria-label="Ver próximas avaliações"
-              />
-            </Carousel>
-          )}
-
-          
-
+        <CustomerReviews key={productId} reviews={reviews} isLoading={isLoadingReviews} />
         </div>
 
         <RelatedProducts category={product.category} productId={productId} />
