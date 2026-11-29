@@ -14,7 +14,7 @@ interface RelatedProductsProps {
 export default function RelatedProducts({ category,  productId }: RelatedProductsProps) {
 
 
-    console.log("productIdddd", productId);
+   
    
 
     const { fetchedProducts } = useContext(ShopContext)!
@@ -47,7 +47,7 @@ export default function RelatedProducts({ category,  productId }: RelatedProduct
 
     return (
         <div>
-            <Tittle title1='Produtos' title2='Relacionados' />
+            <Tittle title1='Talvez você ' title2='goste' />
 
 
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
