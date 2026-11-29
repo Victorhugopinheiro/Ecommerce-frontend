@@ -9,7 +9,6 @@ import {
   Minus,
   Package2,
   Plus,
-  Ruler,
   ShoppingCart,
   ShieldCheck,
   Star,
@@ -22,6 +21,7 @@ import quality_icon from "../../../../../public/quality_icon.png";
 import { ShopContext } from "../../../../context/ShopContext";
 import RelatedProducts from "./RelatedProducts";
 import { CustomerReviews } from "./customer-reviews";
+import { ProductDescription } from "./product-description";
 
 import Image from "next/image";
 import { useProductDetail } from "@/hooks/ProductDetail";
@@ -137,9 +137,9 @@ export function ProductContent({ productId }: ProductContentProps) {
     <div className="p-1">
       <main data-product-id={productId} />
       <div className="flex flex-col container mx-auto border-t-2 border-gray-200">
-        <div className="flex flex-col gap-10 py-10 lg:flex-row">
-          <div className="flex min-w-0 flex-1 flex-col gap-3 lg:flex-row  lg:items-start max-w-190 rounded-lg">
-            <div className="order-2 flex gap-2 overflow-x-auto lg:order-1 lg:max-h-[640px] lg:w-24 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
+        <div className="grid grid-cols-1 items-start gap-10 py-10 lg:grid-cols-[minmax(0,47.5rem)_28rem] lg:justify-start lg:gap-x-16">
+          <div className="order-1 flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-1 lg:flex-row lg:items-start">
+            <div className="order-2 flex gap-2 overflow-x-auto lg:order-1 lg:max-h-160 lg:w-24 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
               {galleryItems.map((item, index) => (
                 <button
                   type="button"
@@ -199,7 +199,7 @@ export function ProductContent({ productId }: ProductContentProps) {
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col gap-6 md:ml-10">
+          <div className="order-2 flex flex-col gap-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:max-h-[calc(100vh-3rem)] lg:w-[28rem] lg:self-start lg:overflow-y-auto">
             <div className="space-y-3">
               <h1 className="text-3xl font-semibold text-gray-900 md:text-4xl">{product.name}</h1>
 
@@ -237,35 +237,29 @@ export function ProductContent({ productId }: ProductContentProps) {
 
             <div className="h-px w-full bg-gray-200" />
 
-            <div className="space-y-3">
-              <p className="text-sm font-medium uppercase tracking-wide text-gray-500">Tamanho</p>
-              <div className="flex flex-wrap gap-3">
-                {product.sizes?.map((size, index) => (
-                  <button
-                    type="button"
-                    onClick={() => setSizeSelected(size)}
-                    key={index}
-                    className={`min-w-28 rounded-2xl border px-6 py-3 text-base transition-colors ${sizeSelected === size
-                      ? "border-black bg-black text-white"
-                      : "border-gray-300 bg-white text-gray-900 hover:border-gray-500"
-                      }`}
-                  >
-                    {size}
-                  </button>
-                ))}
+            {product.sizes && product.sizes.length > 0 && (
+              <div className="space-y-3">
+                <p className="text-sm font-medium uppercase tracking-wide text-gray-500">Tamanho</p>
+                <div className="flex flex-wrap gap-3">
+                  {product.sizes?.map((size, index) => (
+                    <button
+                      type="button"
+                      onClick={() => setSizeSelected(size)}
+                      key={index}
+                      className={`min-w-28 rounded-2xl border px-6 py-3 text-base transition-colors ${sizeSelected === size
+                        ? "border-black bg-black text-white"
+                        : "border-gray-300 bg-white text-gray-900 hover:border-gray-500"
+                        }`}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between rounded-2xl bg-gray-50 px-4 py-3">
-                <div className="flex items-center gap-3">
-                  <Ruler className="size-5 text-gray-700" />
-                  <p className="text-sm font-medium text-gray-900">Tabela de Medidas</p>
-                </div>
-                <button type="button" className="text-sm text-gray-500 underline underline-offset-4">
-                  Ver tabela
-                </button>
-              </div>
+              
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <div className="flex items-center rounded-2xl border border-gray-300">
@@ -302,7 +296,7 @@ export function ProductContent({ productId }: ProductContentProps) {
               </div>
             </div>
 
-            <div className="grid gap-3">
+            <div className="grid gap-3 ">
               <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-4">
                 <Truck className="size-5 shrink-0 text-green-700" />
                 <p className="text-sm font-semibold text-gray-900">
@@ -354,31 +348,18 @@ export function ProductContent({ productId }: ProductContentProps) {
               <p>Produto 100% original com acabamento de qualidade.</p>
             </div>
           </div>
-        </div>
 
-        {(product.description || product.video?.placement === "description") && (
-          <section className="w-full max-w-190 space-y-4 pb-10">
-            <h2 className="text-lg font-semibold text-gray-900">Descrição</h2>
-            {product.description ? (
-              <p className="whitespace-pre-line text-sm leading-6 text-gray-700">
-                {product.description}
-              </p>
-            ) : null}
-            {product.video?.placement === "description" && product.video.url ? (
-              <video
-                src={product.video.url}
-                controls
-                playsInline
-                preload="metadata"
-                className="aspect-video w-full rounded-2xl bg-black"
-              />
-            ) : null}
-          </section>
-        )}
-
-        <div className="w-full max-w-190  ">
-
-        <CustomerReviews key={productId} reviews={reviews} isLoading={isLoadingReviews} />
+          <div className="order-3 w-full min-w-0 lg:col-start-1 lg:row-start-2">
+            <ProductDescription
+              title={product.name}
+              description={product.description}
+              characteristics={product.characteristics}
+              video={product.video}
+            />
+          </div>
+          <div className="order-4 w-full min-w-0 lg:col-start-1 lg:row-start-3">
+            <CustomerReviews key={productId} reviews={reviews} isLoading={isLoadingReviews} />
+          </div>
         </div>
 
         <RelatedProducts category={product.category} productId={productId} />
