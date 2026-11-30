@@ -64,7 +64,7 @@ export function ProductDescription({
   }
 
   return (
-    <section className="mx-auto w-full max-w-3xl space-y-6 px-4 pb-10">
+    <section className="w-full space-y-6">
       <h2 className="text-center text-lg font-medium text-gray-500">{title}</h2>
 
       {descriptionText ? (

@@ -134,11 +134,11 @@ export function ProductContent({ productId }: ProductContentProps) {
 
 
   return (
-    <div className="p-1">
+    <div>
       <main data-product-id={productId} />
-      <div className="flex flex-col container mx-auto border-t-2 border-gray-200">
-        <div className="grid grid-cols-1 items-start gap-10 py-10 lg:grid-cols-[minmax(0,47.5rem)_28rem] lg:justify-start lg:gap-x-16">
-          <div className="order-1 flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-1 lg:flex-row lg:items-start">
+      <div className="mx-auto flex w-full max-w-[1680px] flex-col px-3 py-4 sm:px-5 lg:px-8 lg:py-6 xl:px-10">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(28rem,1fr)] lg:gap-5">
+          <div className="order-1  flex min-w-0 flex-col gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/5 sm:p-4 lg:col-start-1 lg:row-start-1 lg:flex-row lg:items-start">
             <div className="order-2 flex gap-2 overflow-x-auto lg:order-1 lg:max-h-160 lg:w-24 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
               {galleryItems.map((item, index) => (
                 <button
@@ -174,7 +174,7 @@ export function ProductContent({ productId }: ProductContentProps) {
               ))}
             </div>
 
-            <div className="relative order-1 aspect-square w-full overflow-hidden bg-neutral-50 lg:order-2 lg:max-w-160">
+            <div className="relative order-1 aspect-square w-full min-w-0 overflow-hidden rounded-xl bg-neutral-50 lg:order-2">
               {selectedItem?.kind === "video" ? (
                 <video
                   key={selectedItem.src}
@@ -189,7 +189,7 @@ export function ProductContent({ productId }: ProductContentProps) {
                   fill
                   src={selectedItem.src}
                   alt={product.name}
-                  sizes="(max-width: 1023px) 100vw, (max-width: 1600px) 40vw, 640px"
+                  sizes="(max-width: 1023px) 100vw, 70vw"
                   className="object-contain"
                   {...(selectedItem.src === galleryItems[0]?.src
                     ? { preload: true }
@@ -199,7 +199,7 @@ export function ProductContent({ productId }: ProductContentProps) {
             </div>
           </div>
 
-          <div className="order-2 flex flex-col gap-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:max-h-[calc(100vh-3rem)] lg:w-[28rem] lg:self-start lg:overflow-y-auto">
+          <div className="order-2 flex w-full flex-col gap-6 rounded-2xl bg-white h-full max-h-210 p-6 shadow-sm ring-1 ring-black/5 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:w-full lg:self-start">
             <div className="space-y-3">
               <h1 className="text-3xl font-semibold text-gray-900 md:text-4xl">{product.name}</h1>
 
@@ -259,7 +259,7 @@ export function ProductContent({ productId }: ProductContentProps) {
             )}
 
             <div className="flex flex-col gap-3">
-              
+
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <div className="flex items-center rounded-2xl border border-gray-300">
@@ -349,7 +349,7 @@ export function ProductContent({ productId }: ProductContentProps) {
             </div>
           </div>
 
-          <div className="order-3 w-full min-w-0 lg:col-start-1 lg:row-start-2">
+          <div className="order-3 w-full min-w-0 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6 lg:col-start-1 lg:row-start-2">
             <ProductDescription
               title={product.name}
               description={product.description}
@@ -357,7 +357,7 @@ export function ProductContent({ productId }: ProductContentProps) {
               video={product.video}
             />
           </div>
-          <div className="order-4 w-full min-w-0 lg:col-start-1 lg:row-start-3">
+          <div className="order-4 w-full min-w-0 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6 lg:col-start-1 lg:row-start-3">
             <CustomerReviews key={productId} reviews={reviews} isLoading={isLoadingReviews} />
           </div>
         </div>
