@@ -7,11 +7,27 @@ type ProductDescriptionProps = {
   title: string;
   description?: string;
   characteristics?: unknown;
+  benefits?: string[];
   video?: {
     url?: string;
     placement?: string;
   };
 };
+
+function normalizeBenefits(value?: string[]): string[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value.flatMap((item) => {
+    if (typeof item !== "string") {
+      return [];
+    }
+
+    const text = item.trim();
+    return text ? [text] : [];
+  });
+}
 
 function normalizeCharacteristics(value: unknown): ProductCharacteristic[] {
   if (!Array.isArray(value)) {
@@ -53,13 +69,15 @@ export function ProductDescription({
   title,
   description,
   characteristics,
+  benefits,
   video,
 }: ProductDescriptionProps) {
   const descriptionText = description?.trim() ?? "";
   const showVideo = video?.placement === "description" && Boolean(video.url);
   const items = normalizeCharacteristics(characteristics);
+  const benefitItems = normalizeBenefits(benefits);
 
-  if (!descriptionText && !showVideo && items.length === 0) {
+  if (!descriptionText && !showVideo && items.length === 0 && benefitItems.length === 0) {
     return null;
   }
 
@@ -91,6 +109,17 @@ export function ProductDescription({
               <li key={`${item.title}-${item.description}-${index}`}>
                 {formatCharacteristic(item)}
               </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {benefitItems.length > 0 ? (
+        <div className="space-y-3">
+          <h3 className="text-sm font-medium text-gray-600">Benefícios:</h3>
+          <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-gray-500">
+            {benefitItems.map((benefit, index) => (
+              <li key={`${benefit}-${index}`}>{benefit}</li>
             ))}
           </ul>
         </div>
