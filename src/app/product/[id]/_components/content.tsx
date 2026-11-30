@@ -354,6 +354,7 @@ export function ProductContent({ productId }: ProductContentProps) {
               title={product.name}
               description={product.description}
               characteristics={product.characteristics}
+              benefits={product.benefits}
               video={product.video}
             />
           </div>
