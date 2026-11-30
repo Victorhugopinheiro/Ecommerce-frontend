@@ -94,10 +94,13 @@ export function ProductDescription({
       {showVideo ? (
         <video
           src={video?.url}
-          controls
+          autoPlay
+          muted
+          loop
           playsInline
-          preload="metadata"
-          className="w-full bg-neutral-100"
+          preload="auto"
+          aria-label={`Vídeo de ${title}`}
+          className="pointer-events-none w-full bg-neutral-100"
         />
       ) : null}
 
