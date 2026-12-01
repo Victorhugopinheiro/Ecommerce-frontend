@@ -1,23 +1,46 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronRight, LayoutGrid, List } from "lucide-react";
 import ImgModel from "@/components/imgModel";
-import { useGettingProductsHook } from "@/hooks/gettingProducts";
+import {
+  isProductSort,
+  useFilterProductsHook,
+  type ProductSort,
+} from "@/hooks/filterProducts";
 import type { Product } from "@/types/mongoose.gen";
 
 type CollectionContentProps = {
   category?: string;
-  subCategory?: string;
 };
 
-type SortOrder = "price-asc" | "price-desc";
 type ViewMode = "grid" | "list";
 
+const SORT_OPTIONS: { value: ProductSort; label: string }[] = [
+  { value: "price-asc", label: "Preço, do menor ao maior" },
+  { value: "price-desc", label: "Preço, do maior ao menor" },
+  { value: "best-selling", label: "Mais vendidos" },
+  { value: "newest", label: "Mais recentes" },
+];
+
+function readSort(value: string | null): ProductSort {
+  return isProductSort(value) ? value : "price-asc";
+}
+
 function productPrice(product: Product) {
-  const price = product.price ?? product.models?.[0]?.price ?? 0;
-  return Number.isFinite(price) ? price : 0;
+  const modelPrices = (product.models ?? [])
+    .map((model) => model?.price)
+    .filter((price): price is number => typeof price === "number" && Number.isFinite(price));
+
+  if (modelPrices.length > 0) {
+    return Math.min(...modelPrices);
+  }
+
+  return typeof product.price === "number" && Number.isFinite(product.price)
+    ? product.price
+    : 0;
 }
 
 function productImage(product: Product) {
@@ -30,25 +53,27 @@ function productImage(product: Product) {
 }
 
 export function CollectionContent({ category }: CollectionContentProps) {
-  const title = category ?? "Coleção";
-  
-  const [sortOrder, setSortOrder] = useState<SortOrder>("price-asc");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const sort = readSort(searchParams.get("sort"));
+  const categoryFilter = category ?? searchParams.get("category") ?? undefined;
+  const title = categoryFilter ?? "Coleção";
   const [view, setView] = useState<ViewMode>("grid");
-  const { data: fetchedProducts, isPending } = useGettingProductsHook({
-    category,
+  const { data: products = [], isPending } = useFilterProductsHook({
+    category: categoryFilter,
+    sort,
   });
-  console.log(fetchedProducts);
 
-  const products = useMemo(() => {
-    const list = [...(fetchedProducts ?? [])];
+  function handleSortChange(value: string) {
+    const nextSort = readSort(value);
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("subCategory");
+    params.set("sort", nextSort);
+    const query = params.toString();
 
-    list.sort((left, right) => {
-      const difference = productPrice(left) - productPrice(right);
-      return sortOrder === "price-asc" ? difference : -difference;
-    });
-
-    return list;
-  }, [fetchedProducts, sortOrder]);
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }
 
   return (
     <section className="container mx-auto px-4 py-8">
@@ -67,12 +92,15 @@ export function CollectionContent({ category }: CollectionContentProps) {
           <label className="flex items-center gap-2 text-sm text-gray-500">
             Ordenar por:
             <select
-              value={sortOrder}
-              onChange={(event) => setSortOrder(event.target.value as SortOrder)}
+              value={sort}
+              onChange={(event) => handleSortChange(event.target.value)}
               className="rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-700"
             >
-              <option value="price-asc">Preço, do menor ao maior</option>
-              <option value="price-desc">Preço, do maior ao menor</option>
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
             </select>
           </label>
 
