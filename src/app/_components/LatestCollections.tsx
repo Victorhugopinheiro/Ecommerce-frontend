@@ -21,8 +21,8 @@ function LastestsCollections({ products }: { products: ShowcaseItem[] }) {
                 <Tittle title1="MAIS" title2="VENDIDOS" />
 
                 <p className="text-gray-600 max-w-6/12 text-center">                Descubra as novidades da estação, com peças modernas, confortáveis e prontas para
-                                    renovar o seu visual.
-                                </p>
+                    renovar o seu visual.
+                </p>
 
             </div>
 

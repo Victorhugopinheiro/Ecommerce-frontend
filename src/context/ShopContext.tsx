@@ -72,7 +72,7 @@ export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
 
     const { mutate: addToCartMutation } = useAddProductCartHook();
 
-    const { data: fetchedProducts } = useGettingProductsHook();
+    const { data: fetchedProducts } = useGettingProductsHook({category: null});
 
     const [currency, setCurrency] = useState<string>("R$");
     const [fee, setFee] = useState<string>("0");
@@ -91,11 +91,7 @@ export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
             return
         }
 
-        if (!authenticated) {
-            toast.error("Você precisa estar logado para adicionar ao carrinho.");
-            return;
-        }
-
+       
 
         try {
             void addToCartMutation({ productId: item.productId, quantity: item.quantity, size: item.size, name: item.name });

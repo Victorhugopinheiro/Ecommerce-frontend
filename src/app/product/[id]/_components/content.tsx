@@ -70,6 +70,8 @@ export function ProductContent({ productId }: ProductContentProps) {
 
   const { data: product, isLoading: isLoadingProductDetail, isError: isErrorProductDetail } = useProductDetail(productId);
   const { data: reviews = [], isLoading: isLoadingReviews } = useGettingReviewsHook(productId);
+  
+  console.log("product", product);
 
 
 
