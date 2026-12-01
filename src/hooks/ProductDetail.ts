@@ -17,10 +17,9 @@ export  function useProductDetail(productId: string) {
         queryFn: async () => {
 
             
-            const response = await api.get<ProductDetailResponse>("/api/products/detail/" + productId);
+            const response = await api.get<ProductDetailResponse>(`/api/products/detail/${productId}`, { params: { productId } });
 
-         
-            return response.data.product as Product;
-        }
-    });
-};
+      return response.data.product as Product;
+    },
+  });
+}
