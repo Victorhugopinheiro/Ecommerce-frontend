@@ -13,43 +13,31 @@ import SearchMobile from './SearchMobile'
 import { Menu, ShoppingCart, User, } from 'lucide-react'
 import { ShoppingBag } from 'lucide-react'
 import Image from 'next/image'
-// Category mega-menus shown in the navbar. Hovering previews the subcategories;
-// clicking a label or subcategory link navigates to the backend-filtered Collection page.
 const categoryMenus = [
     {
         label: 'COLEÇÃO',
         category: 'Men',
-        subCategories: [
-            { label: 'Camisetas', value: 'Topwear' },
-            { label: 'Agasalhos', value: 'Winterwear' },
-            { label: 'Bermudas', value: 'Bottomwear' },
-        ],
     }
 ]
 
-// Desktop section linking to the Collection page, pre-filtered through the URL.
 const categoryLinks = [
     { label: 'Todos produtos', to: '/collection' },
-    ...categoryMenus.flatMap((menu) =>
-        menu.subCategories.map((sub) => ({
-            label: sub.label,
-            to: `/collection?category=${menu.category}&subCategory=${sub.value}`,
-        }))
-    ),
+    ...categoryMenus.map((menu) => ({
+        label: menu.label,
+        to: `/collection?category=${menu.category}`,
+    })),
 ]
 
 const Navbar = () => {
 
     const [controlMenu, setControlMenu] = useState(false)
-    const [openMobileCategory, setOpenMobileCategory] = useState<string | null>(null)
     const { cart, cartToggle, setCartToggle } = useContext(ShopContext)!;
     const { authenticated } = useContext(AuthContext)!;
-    const [activeMenu, setActiveMenu] = useState<string | null>(null)
 
 
     return (
         <div className='relative bg-black   w-full'>
-            <div className='md:relative  max-h-96 w-full  ' onMouseLeave={() => setActiveMenu(null)}>
+            <div className='md:relative  max-h-96 w-full  '>
                 <SecondNavbar />
                 <div className='flex flex-col'>
 
@@ -107,37 +95,6 @@ const Navbar = () => {
                                     <Link onClick={() => setControlMenu(false)} href={'/'} className={'py-2 pl-6 border-b hover:text-green-700'}>HOME</Link>
                                     <Link onClick={() => setControlMenu(false)} href={'/collection'} className={'py-2 pl-6 border-b hover:text-green-700'}>COLEÇÃO</Link>
 
-                                    {categoryMenus.map((menu) => (
-                                        <div key={menu.category} className='border-b bg-r'>
-                                            <div className='flex items-center justify-between pl-6 pr-4 py-2'>
-                                                <Link onClick={() => setControlMenu(false)} href={`/collection?category=${menu.category}`} className='hover:text-black'>
-                                                    {menu.label}
-                                                </Link>
-                                                <Image
-                                                    alt='Dropdown'
-                                                    onClick={() => setOpenMobileCategory(openMobileCategory === menu.category ? null : menu.category)}
-                                                    src={dropdownIcon}
-                                                    className={`h-3 cursor-pointer transition-transform ${openMobileCategory === menu.category ? 'rotate-90' : ''}`}
-                                                />
-                                            </div>
-
-                                            {openMobileCategory === menu.category && (
-                                                <div className='flex flex-col bg-gray-0'>
-                                                    {menu.subCategories.map((sub) => (
-                                                        <Link
-                                                            key={sub.value}
-                                                            onClick={() => setControlMenu(false)}
-                                                            href={`/collection?category=${menu.category}&subCategory=${sub.value}`}
-                                                            className='py-2 pl-10 text-gray-500 hover:text-black'
-                                                        >
-                                                            {sub.label}
-                                                        </Link>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div>
-                                    ))}
-
                                     <Link onClick={() => setControlMenu(false)} href={'/about'} className={'py-2 pl-6 border-b hover:text-green-700'}>SOBRE</Link>
                                     <Link onClick={() => setControlMenu(false)} href={'/contact'} className={'py-2 pl-6 border-b hover:text-green-700'}>CONTATO</Link>
 
@@ -172,38 +129,6 @@ const Navbar = () => {
 
                 </div>
 
-                {categoryMenus.map((menu) => {
-                    const open = activeMenu === menu.category
-                    return (
-                        <div
-                            key={menu.category}
-                            className={`hidden md:block absolute left-0 right-0 top-full z-20 bg-white border-t shadow-md transition-all duration-300 ease-out ${open ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'}`}
-                        >
-                            <div className='grid grid-cols-5 gap-8 px-2 py-8'>
-                                <div className='flex flex-col gap-4'>
-                                    <p className='text-xs font-semibold uppercase text-gray-500'>Produtos</p>
-                                    {menu.subCategories.map((sub) => (
-                                        <Link
-                                            key={sub.value}
-                                            onClick={() => setActiveMenu(null)}
-                                            href={`/collection?category=${menu.category}&subCategory=${sub.value}`}
-                                            className='text-base font-semibold text-black hover:text-green-700 hover:underline'
-                                        >
-                                            {sub.label}
-                                        </Link>
-                                    ))}
-                                    <Link
-                                        onClick={() => setActiveMenu(null)}
-                                        href={`/collection?category=${menu.category}`}
-                                        className='text-base font-semibold text-black hover:text-green-700 hover:underline'
-                                    >
-                                        Todos
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    )
-                })}
             </div>
         </div>
     )
