@@ -16,6 +16,7 @@ export interface CartItem {
     quantity: number;
     name?: string;
     price?: number;
+    model?: string;
 }
 
 interface ShopContextType {
@@ -94,7 +95,7 @@ export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
        
 
         try {
-            void addToCartMutation({ productId: item.productId, quantity: item.quantity, size: item.size, name: item.name });
+            void addToCartMutation({ productId: item.productId, quantity: item.quantity, size: item.size, name: item.name, model: item.model });
 
         } catch (error) {
             toast.error("Erro ao adicionar produto ao carrinho.");
