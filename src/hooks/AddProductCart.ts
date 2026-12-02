@@ -15,8 +15,8 @@ export function useAddProductCartHook() {
 
     const queryClient = new QueryClient();
     return useMutation({
-        mutationFn: async ({ productId, quantity, size, name }: { productId: string, quantity: number, size: string, name?: string }) => {
-            const response = await api.post<AddProductCartResponse>('/api/cart/add', { productId });
+        mutationFn: async ({ productId, quantity, size, name, model }: { productId: string, quantity: number, size: string, name?: string, model?: string }) => {
+            const response = await api.post<AddProductCartResponse>('/api/cart/add', { productId, quantity, size, name, model });
             if (!response.data.success) {
                 throw new Error("Erro ao adicionar produto ao carrinho.");
             }
