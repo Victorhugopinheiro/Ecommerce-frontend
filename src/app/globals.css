@@ -82,6 +82,7 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
+  --cart-panel-width: 26rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -135,5 +136,15 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@media (min-width: 64rem) {
+  body {
+    transition: padding-right 200ms ease-in-out;
+  }
+
+  body[data-cart-open] {
+    padding-right: var(--cart-panel-width);
   }
 }

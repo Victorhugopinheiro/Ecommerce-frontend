@@ -13,6 +13,8 @@ import SearchMobile from './SearchMobile'
 import { Menu, ShoppingCart, User, } from 'lucide-react'
 import { ShoppingBag } from 'lucide-react'
 import Image from 'next/image'
+import { CartSheet } from '@/components/cart/cart-sheet'
+import { useGettingProductCartHook } from '@/hooks/GettingProductCart'
 const categoryMenus = [
     {
         label: 'COLEÇÃO',
@@ -31,8 +33,16 @@ const categoryLinks = [
 const Navbar = () => {
 
     const [controlMenu, setControlMenu] = useState(false)
-    const { cart, cartToggle, setCartToggle } = useContext(ShopContext)!;
+    const { cartToggle, setCartToggle } = useContext(ShopContext)!;
     const { authenticated } = useContext(AuthContext)!;
+    const { data } = useGettingProductCartHook(authenticated);
+    const items = data?.cart ?? [];
+    const itemCount = items.reduce((total, item) => {
+        if (typeof item.quantity !== "number" || item.quantity < 1) {
+            return total;
+        }
+        return total + item.quantity;
+    }, 0);
 
 
     return (
@@ -74,11 +84,16 @@ const Navbar = () => {
                                     </>}
                             </div>
 
-                            <div onClick={() => setCartToggle(!cartToggle)} className='relative '>
+                            <button
+                                type="button"
+                                onClick={() => setCartToggle(!cartToggle)}
+                                className="relative"
+                                aria-label="Abrir carrinho"
+                            >
                                 <ShoppingCart color="white" size={25} />
                                 <p className='absolute right-[-5px] bottom-[-5spx] w-4 text-center leading-4 bg-green-700
-                     text-black rounded-full aspect-square text-[8px]'>{cart?.length}</p>
-                            </div>
+                     text-black rounded-full aspect-square text-[8px]'>{itemCount}</p>
+                            </button>
 
                             <Menu color="white" onClick={() => setControlMenu(true)} className='w-5 md:hidden' />
                         </div>
@@ -121,13 +136,8 @@ const Navbar = () => {
                     </div>
 
                     <SearchMobile />
-
-
-
-
-
-
                 </div>
+                <CartSheet />
 
             </div>
         </div>

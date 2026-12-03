@@ -2,11 +2,11 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import api from "../service/api";
 import { AuthContext } from "./authContext";
 import axios from "axios";
 import { useGettingProductCartHook } from "@/hooks/GettingProductCart";
 import { useAddProductCartHook } from "@/hooks/AddProductCart";
+import { useRemoveProductCartHook } from "@/hooks/RemoveProductCart";
 import { useGettingProductsHook } from "@/hooks/gettingProducts";
 import { Product } from "@/types/mongoose.gen";
 
@@ -52,26 +52,17 @@ interface ShopContextType {
     fetchedProducts?: Product[];
 }
 
-function sumCartTotal(items: CartItem[]): number {
-    return items.reduce((total, item) => {
-        if (typeof item.price !== "number" || Number.isNaN(item.price)) {
-            return total;
-        }
-        if (typeof item.quantity !== "number" || item.quantity < 1) {
-            return total;
-        }
-        return total + item.price * item.quantity;
-    }, 0);
-}
+const emptyCart: CartItem[] = [];
 
 export const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
 export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
     const { authenticated } = useContext(AuthContext)!;
 
-    const { data: fetchedProductCart, refetch: refetchProductCart } = useGettingProductCartHook(authenticated);
+    const { data: fetchedProductCart } = useGettingProductCartHook(authenticated);
 
     const { mutate: addToCartMutation } = useAddProductCartHook();
+    const { mutateAsync: removeFromCart } = useRemoveProductCartHook();
 
     const { data: fetchedProducts } = useGettingProductsHook({category: null});
 
@@ -83,14 +74,11 @@ export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
     const [search, setSearch] = useState<string>("");
     const [showSearch, setShowSearch] = useState<boolean>(true);
 
-    const [totalValue, setTotalValue] = useState<number>(0)
-    const [cart, setCart] = useState<CartItem[]>([]);
+    const cart = fetchedProductCart?.cart ?? emptyCart;
+    const totalValue = fetchedProductCart?.total ?? 0;
 
     const addToCart = async (item: CartItem) => {
-        if (!item.size) {
-            toast.error("Por favor, selecione um tamanho válido.");
-            return
-        }
+       
 
        
 
@@ -108,43 +96,26 @@ export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
     const removeProduct = async (productId: string, size: string) => {
         if (!authenticated) return;
 
+        const line = cart.find((item) => item.productId === productId && item.size === size);
+        const lineQuantity = line?.quantity ?? 1;
+
         try {
-            const response = await api.delete('/api/cart/remove', {
-                data: { productId, size },
-
+            await removeFromCart({
+                productId,
+                size,
+                quantity: lineQuantity,
+                name: line?.name,
+                model: line?.model,
+                lineQuantity,
             });
-
-            if (response.data.success) {
-                await refetchProductCart();
-                toast.success("Produto removido do carrinho!")
-            } else {
-                toast.error("Erro ao remover produto do carrinho!")
-
-            }
         } catch (error) {
-            toast.error("Erro ao remover produto.");
             if (axios.isAxiosError(error) && error.response?.status === 401) {
-                ;
+                return;
             }
         }
     }
 
-    const totalItems = () => {
-        const total = sumCartTotal(cart);
-        setTotalValue(total);
-        return total;
-    }
-
-    useEffect(() => {
-        if (!authenticated) {
-            setCart([]);
-            return;
-        }
-
-        if (fetchedProductCart) {
-            setCart(fetchedProductCart);
-        }
-    }, [authenticated, fetchedProductCart]);
+    const totalItems = () => totalValue;
 
     useEffect(() => {
         const raw = localStorage.getItem("selectedShipping");
@@ -159,16 +130,12 @@ export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
         }
     }, []);
 
-    useEffect(() => {
-        setTotalValue(sumCartTotal(cart));
-    }, [cart]);
-
     return (
         <ShopContext.Provider value={{
             currency, setCurrency,
             fee, setFee,
             search, setSearch, setShowSearch, showSearch,
-            cart, setCart, addToCart, removeProduct, totalItems, setTotalValue, totalValue,
+            cart, addToCart, removeProduct, totalItems, totalValue,
             feeId, setFeeId, cartToggle, setCartToggle, fetchedProducts
         }}>
             {children}

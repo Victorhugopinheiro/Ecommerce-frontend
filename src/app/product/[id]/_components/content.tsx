@@ -27,6 +27,7 @@ import Image from "next/image";
 import { useProductDetail } from "@/hooks/ProductDetail";
 import { useGettingReviewsHook } from "@/hooks/gettingReviews";
 import { Button } from "@/components/ui/button";
+import type { ProductModelField } from "@/types/mongoose.gen";
 
 type ProductContentProps = {
   productId: string;
@@ -70,14 +71,14 @@ export function ProductContent({ productId }: ProductContentProps) {
 
   const { data: product, isLoading: isLoadingProductDetail, isError: isErrorProductDetail } = useProductDetail(productId);
   const { data: reviews = [], isLoading: isLoadingReviews } = useGettingReviewsHook(productId);
-  
-  console.log("product", product);
+
+
 
 
 
   const formatPrice = (price: number) => {
 
-    //console.log("price", price);
+
 
 
 
@@ -89,9 +90,9 @@ export function ProductContent({ productId }: ProductContentProps) {
 
 
 
-  const [selectedModel, setSelectedModel] = useState<any>(product?.models?.[0] || "");
+  const [selectedModel, setSelectedModel] = useState<ProductModelField | null>(null);
 
-  const { fetchedProducts, addToCart, currency } = useContext(ShopContext)!;
+  const {  addToCart, setCartToggle  } = useContext(ShopContext)!;
 
 
   const [selectedImage, setSelectedImage] = useState("");
@@ -119,6 +120,8 @@ export function ProductContent({ productId }: ProductContentProps) {
     setSelectedImage(getGalleryItems(product)[0]?.src || "");
     setSizeSelected("");
     setQuantity(1);
+    setSelectedModel(product.models?.[0] ?? null);
+    setSelectedProductPrice(product.models?.[0]?.price ?? product.price);
   }, [product]);
 
   if (!product) {
@@ -128,10 +131,36 @@ export function ProductContent({ productId }: ProductContentProps) {
 
 
 
-  function handleSelectedModel(model: any) {
+  const activeModel = selectedModel ?? product.models?.[0] ?? null;
+
+  function handleSelectedModel(model: ProductModelField) {
     setSelectedModel(model);
     setSelectedImage(model.image);
     setSelectedProductPrice(model.price ?? price);
+  }
+
+  function handleAddToCart() {
+   
+    if (addToCart) {
+
+
+   
+      setCartToggle(true);
+   
+
+
+
+    
+      addToCart({
+        productId,
+        quantity,
+        size: sizeSelected,
+        name: product?.name,
+        model: activeModel?.name,
+      });
+    }
+
+
   }
 
 
@@ -230,8 +259,8 @@ export function ProductContent({ productId }: ProductContentProps) {
             {product.models && (
               <div className="flex flex-wrap gap-1">
                 {product.models?.map((model, index) => (
-                  <Button onClick={() => handleSelectedModel(model)} key={index} variant="outline" className={`flex  text-sm font-medium uppercase tracking-wide w-fit border rounded-md border-b-gray-100  p-2 ${selectedModel === model ? "border-black bg-black text-white" : "border-gray-300 bg-white text-gray-900 hover:border-gray-500"}`}>
-                    <p className={` flex  text-sm font-medium uppercase tracking-wide w-fit    p-2 ${selectedModel === model ? "text-white" : "text-gray-900"}`}> {model.name}</p>
+                  <Button onClick={() => handleSelectedModel(model)} key={index} variant="outline" className={`flex  text-sm font-medium uppercase tracking-wide w-fit border rounded-md border-b-gray-100  p-2 ${activeModel?.name === model.name ? "border-black bg-black text-white" : "border-gray-300 bg-white text-gray-900 hover:border-gray-500"}`}>
+                    <p className={` flex  text-sm font-medium uppercase tracking-wide w-fit    p-2 ${activeModel?.name === model.name ? "text-white" : "text-gray-900"}`}> {model.name}</p>
                   </Button>
                 ))}
               </div>
@@ -285,11 +314,7 @@ export function ProductContent({ productId }: ProductContentProps) {
                 </div>
 
                 <button
-                  onClick={() => {
-                    if (addToCart) {
-                      addToCart({ productId: product._id, quantity, size: sizeSelected, name: product.name })
-                    }
-                  }}
+                  onClick={handleAddToCart}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-black px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-green-700"
                 >
                   <ShoppingCart className="size-5" />
