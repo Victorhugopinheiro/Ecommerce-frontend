@@ -7,6 +7,7 @@ import type { CartItem } from "@/context/ShopContext";
 type ProductCartResponse = {
     success: boolean;
     cart: CartItem[];
+    total: number;
 };
 
 
@@ -15,11 +16,16 @@ export function useGettingProductCartHook(enabled: boolean) {
         queryKey: ['getting-product-cart'],
         enabled,
         queryFn: async () => {
-            const response = await api.post<ProductCartResponse>('/api/cart/items');
+            const response = await api.get<ProductCartResponse>('/api/cart/items');
+
             if (!response.data.success || !Array.isArray(response.data.cart)) {
                 throw new Error("Erro ao carregar produto do carrinho.");
             }
-            return response.data.cart;
+
+            return {
+                cart: response.data.cart,
+                total: response.data.total,
+            };
         }
     })
 }
