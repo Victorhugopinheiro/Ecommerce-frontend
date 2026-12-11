@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const paymentMethods = ["CREDIT_CARD", "PIX"] as const;
+export const paymentMethods = ["CREDIT_CARD", "PIX", "BOLETO"] as const;
 
 export type PaymentMethod = (typeof paymentMethods)[number];
 
