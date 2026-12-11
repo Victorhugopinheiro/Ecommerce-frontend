@@ -10,7 +10,7 @@ import { useHomeShowcase } from "@/hooks/gettingHomeShowcase";
 export function HomeShowcases() {
     const { data, isPending, isError } = useHomeShowcase();
 
-    console.log(data)
+   
 
     useEffect(() => {
         if (isError) {
