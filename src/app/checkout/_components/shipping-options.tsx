@@ -57,7 +57,7 @@ export function ShippingOptions({
             <CardContent>
                 <FieldSet>
                     <FieldLegend variant="label">Escolha o seu método de entrega abaixo</FieldLegend>
-                    {message ? <FieldDescription>{message}</FieldDescription> : null}
+                    {message ? <FieldDescription className="bg-slate-100 py-4 px-2 rounded-lg">{message}</FieldDescription> : null}
                     {options.length > 0 ? (
                         <RadioGroup
                             value={value}

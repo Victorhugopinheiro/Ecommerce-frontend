@@ -4,13 +4,13 @@ import Image from "next/image";
 import { MinusIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCartPrice, type CartLineView } from "@/components/cart/cart-display";
-import { installmentAmount } from "@/app/checkout/checkout-schema";
 
 type CheckoutSummaryProps = {
     lines: CartLineView[];
     currency: string;
     subtotal: number;
     delivery: number | null;
+    installment?: { count: number; installmentValue: number } | null;
     pendingLineKey?: string;
     onIncrease: (line: CartLineView) => void;
     onDecrease: (line: CartLineView) => void;
@@ -21,12 +21,13 @@ export function CheckoutSummary({
     currency,
     subtotal,
     delivery,
+    installment = null,
     pendingLineKey,
     onIncrease,
     onDecrease,
 }: CheckoutSummaryProps) {
     const total = delivery == null ? subtotal : subtotal + delivery;
-    const parcel = installmentAmount(total);
+    const cashLabel = formatCartPrice(currency, total);
 
     return (
         <section aria-label="Resumo do pedido" className="w-full max-w-2xl">
@@ -111,9 +112,11 @@ export function CheckoutSummary({
                 <div className="flex items-start justify-between gap-4">
                     <p className="font-semibold">Total</p>
                     <div className="text-right leading-tight">
-                        <p className="font-semibold">{`12x de ${formatCartPrice(currency, parcel)}*`}</p>
-                        <p className="text-[11px] tracking-wide text-neutral-500 uppercase">
-                            {`ou ${formatCartPrice(currency, total)} à vista`}
+                        {installment ? (
+                            <p className="font-semibold">{`${installment.count}x de ${formatCartPrice(currency, installment.installmentValue)}*`}</p>
+                        ) : null}
+                        <p className={installment ? "text-[11px] tracking-wide text-neutral-500 uppercase" : "font-semibold"}>
+                            {installment ? `ou ${cashLabel} à vista` : cashLabel}
                         </p>
                     </div>
                 </div>

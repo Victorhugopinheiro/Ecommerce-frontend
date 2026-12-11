@@ -15,13 +15,13 @@ export function ContactFields({ control }: ContactFieldsProps) {
     return (
         <Card className="ring-0">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg font-bold">
+                <CardTitle className="flex items-center gap-2  font-bold">
                     <User size={20} aria-hidden />
                     Contato
                 </CardTitle>
             </CardHeader>
             <CardContent>
-                <FieldGroup>
+                <FieldGroup className="w-11/12">
                     <CheckoutTextField
                         control={control}
                         name="email"

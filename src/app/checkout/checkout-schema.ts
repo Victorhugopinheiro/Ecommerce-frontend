@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const paymentMethods = ["CREDIT_CARD", "PIX"] as const;
+export const paymentMethods = ["CREDIT_CARD", "PIX", "BOLETO"] as const;
 
 export type PaymentMethod = (typeof paymentMethods)[number];
 
@@ -235,6 +235,3 @@ export function toCheckoutDraft(
     };
 }
 
-export function installmentAmount(total: number) {
-    return Math.round((total / 12) * 100) / 100;
-}

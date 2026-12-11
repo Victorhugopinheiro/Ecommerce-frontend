@@ -12,16 +12,23 @@ type AddressFieldsProps = {
     cityState?: string;
     cepError?: string;
     cepConfirmed?: boolean;
+    cepLoading?: boolean;
 };
 
-export function AddressFields({ control, cityState, cepError, cepConfirmed = false }: AddressFieldsProps) {
+export function AddressFields({
+    control,
+    cityState,
+    cepError,
+    cepConfirmed = false,
+    cepLoading = false,
+}: AddressFieldsProps) {
     return (
         <Card className="ring-0">
             <CardHeader>
                 <CardTitle className="text-lg font-bold flex items-center gap-2"> <Truck size={20} className="" /> Entrega </CardTitle>
             </CardHeader>
             <CardContent>
-                <FieldGroup>
+                <FieldGroup className="w-11/12">
                     <FieldGroup className="sm:flex-row sm:items-start">
                         <CheckoutTextField
                             control={control}
@@ -33,10 +40,11 @@ export function AddressFields({ control, cityState, cepError, cepConfirmed = fal
                             mask={maskCep}
                             externalError={cepError}
                             confirmed={cepConfirmed}
+                            loading={cepLoading}
                             className="sm:w-56 sm:shrink-0"
                         />
                         {cityState ? (
-                            <p className="flex min-h-14 items-center text-sm text-foreground">{cityState}</p>
+                            <p className="flex min-h-13 items-center text-sm text-foreground">{cityState}</p>
                         ) : null}
                     </FieldGroup>
                     <FieldGroup className="grid grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(8.5rem,1fr)]">
