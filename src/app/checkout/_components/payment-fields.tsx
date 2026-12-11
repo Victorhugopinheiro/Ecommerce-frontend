@@ -4,7 +4,6 @@ import { useState, type ComponentProps, type ReactNode } from "react";
 import { Controller, type Control } from "react-hook-form";
 import {
   CalendarIcon,
-  ChevronDownIcon,
   CircleHelpIcon,
   CreditCardIcon,
   LockIcon,
@@ -18,10 +17,25 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { FieldLegend, FieldSet } from "@/components/ui/field";
+import { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Button } from "@/components/ui/button";
+import { formatCartPrice } from "@/components/cart/cart-display";
+import {
+  EloFlatRoundedIcon,
+  MastercardFlatRoundedIcon,
+  VisaFlatRoundedIcon,
+} from "react-svg-credit-card-payment-icons";
+import type { CardInstallment } from "@/hooks/CardInstallments";
 import {
   maskCardNumber,
   maskExpiry,
@@ -32,7 +46,12 @@ import {
 type PaymentFieldsProps = {
   control: Control<CheckoutFormValues>;
   paymentMethod: CheckoutFormValues["paymentMethod"];
-  installmentLabel: string;
+  currency: string;
+  installments: CardInstallment[];
+  selectedCount: number | null;
+  installmentsPending: boolean;
+  installmentsError?: string;
+  onInstallmentChange: (count: number) => void;
   cashLabel: string;
   finishDisabled: boolean;
 };
@@ -46,7 +65,12 @@ const paymentOptions = [
 export function PaymentFields({
   control,
   paymentMethod,
-  installmentLabel,
+  currency,
+  installments,
+  selectedCount,
+  installmentsPending,
+  installmentsError,
+  onInstallmentChange,
   cashLabel,
   finishDisabled,
 }: PaymentFieldsProps) {
@@ -114,7 +138,12 @@ export function PaymentFields({
                             {option.value === "CREDIT_CARD" ? (
                               <CardPaymentBody
                                 control={control}
-                                installmentLabel={installmentLabel}
+                                currency={currency}
+                                installments={installments}
+                                selectedCount={selectedCount}
+                                installmentsPending={installmentsPending}
+                                installmentsError={installmentsError}
+                                onInstallmentChange={onInstallmentChange}
                                 finishDisabled={finishDisabled}
                                 saveForLater={saveForLater}
                                 onSaveForLaterChange={setSaveForLater}
@@ -146,13 +175,23 @@ export function PaymentFields({
 
 function CardPaymentBody({
   control,
-  installmentLabel,
+  currency,
+  installments,
+  selectedCount,
+  installmentsPending,
+  installmentsError,
+  onInstallmentChange,
   finishDisabled,
   saveForLater,
   onSaveForLaterChange,
 }: {
   control: Control<CheckoutFormValues>;
-  installmentLabel: string;
+  currency: string;
+  installments: CardInstallment[];
+  selectedCount: number | null;
+  installmentsPending: boolean;
+  installmentsError?: string;
+  onInstallmentChange: (count: number) => void;
   finishDisabled: boolean;
   saveForLater: boolean;
   onSaveForLaterChange: (checked: boolean) => void;
@@ -209,18 +248,14 @@ function CardPaymentBody({
           }
         />
       </div>
-      <div className="flex h-14 items-center rounded-lg border border-neutral-200 bg-white px-3">
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-xs leading-none text-neutral-500">
-            Parcelas
-          </span>
-          <span className="text-sm">{installmentLabel}</span>
-        </span>
-        <ChevronDownIcon
-          className="size-4 shrink-0 text-neutral-500"
-          aria-hidden
-        />
-      </div>
+      <InstallmentSelect
+        currency={currency}
+        installments={installments}
+        selectedCount={selectedCount}
+        pending={installmentsPending}
+        error={installmentsError}
+        onChange={onInstallmentChange}
+      />
       <FinishPurchaseButton disabled={finishDisabled} />
       <label className="flex items-start gap-2 text-sm text-neutral-700">
         <input
@@ -234,6 +269,59 @@ function CardPaymentBody({
         </span>
       </label>
     </div>
+  );
+}
+
+function InstallmentSelect({
+  currency,
+  installments,
+  selectedCount,
+  pending,
+  error,
+  onChange,
+}: {
+  currency: string;
+  installments: CardInstallment[];
+  selectedCount: number | null;
+  pending: boolean;
+  error?: string;
+  onChange: (count: number) => void;
+}) {
+  const items = installments.map((option) => ({
+    value: String(option.count),
+    label: `${option.count}x de ${formatCartPrice(currency, option.installmentValue)}`,
+  }));
+
+  return (
+    <Field data-invalid={error ? true : undefined}>
+      <FieldLabel htmlFor="checkout-installments">Parcelas</FieldLabel>
+      <Select
+        items={items}
+        value={selectedCount == null ? null : String(selectedCount)}
+        onValueChange={(value) => {
+          if (value != null) onChange(Number(value));
+        }}
+        disabled={pending || Boolean(error) || items.length === 0}
+      >
+        <SelectTrigger
+          id="checkout-installments"
+          className="h-11 w-full bg-background"
+          aria-invalid={Boolean(error) || undefined}
+        >
+          <SelectValue placeholder={pending ? "Calculando parcelas." : "Informe o CEP e o frete para ver as parcelas."} />
+        </SelectTrigger>
+        <SelectContent alignItemWithTrigger={false}>
+          <SelectGroup>
+            {items.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+      {error ? <FieldError>{error}</FieldError> : null}
+    </Field>
   );
 }
 
@@ -375,47 +463,11 @@ function PaymentMarks({ method }: { method: PaymentMethod }) {
   if (method === "BOLETO") return <BoletoMark />;
 
   return (
-    <>
-      <VisaMark />
-      <MastercardMark />
-      <EloMark />
-      <span className="text-[11px] whitespace-nowrap text-neutral-400">
-        E mais ...
-      </span>
-    </>
-  );
-}
-
-function VisaMark() {
-  return (
-    <span className="inline-flex h-5 items-center rounded border border-neutral-200 bg-white px-1">
-      <span className="text-[10px] leading-none font-bold italic tracking-tight text-[#1a1f71]">
-        VISA
-      </span>
-    </span>
-  );
-}
-
-function MastercardMark() {
-  return (
-    <span className="inline-flex h-5 w-8 items-center justify-center rounded border border-neutral-200 bg-white">
-      <svg viewBox="0 0 32 20" className="h-3.5 w-6" aria-hidden>
-        <circle cx="12" cy="10" r="6" fill="#eb001b" />
-        <circle cx="20" cy="10" r="6" fill="#f79e1b" />
-        <path d="M16 5.1a6 6 0 0 1 0 9.8 6 6 0 0 1 0-9.8z" fill="#ff5f00" />
-      </svg>
-    </span>
-  );
-}
-
-function EloMark() {
-  return (
-    <span className="inline-flex h-5 w-7 items-center justify-center rounded border border-neutral-200 bg-white">
-      <svg viewBox="0 0 28 16" className="h-3 w-5" aria-hidden>
-        <circle cx="9" cy="8" r="4.2" fill="#00a4e0" />
-        <circle cx="14" cy="8" r="4.2" fill="#ffcb05" />
-        <circle cx="19" cy="8" r="4.2" fill="#ef4123" />
-      </svg>
+    <span className="flex items-center gap-1">
+      <VisaFlatRoundedIcon width={44} height={28} aria-hidden />
+      <MastercardFlatRoundedIcon width={44} height={28} aria-hidden />
+      <EloFlatRoundedIcon width={44} height={28} aria-hidden />
+      <span className="text-[11px] whitespace-nowrap text-neutral-400">E mais ...</span>
     </span>
   );
 }

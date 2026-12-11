@@ -235,6 +235,3 @@ export function toCheckoutDraft(
     };
 }
 
-export function installmentAmount(total: number) {
-    return Math.round((total / 12) * 100) / 100;
-}

@@ -26,6 +26,11 @@ import { useRemoveProductCartHook } from "@/hooks/RemoveProductCart";
 import { useSetCartQuantityHook } from "@/hooks/SetCartQuantity";
 import { cepErrorMessage, useValidateCepHook } from "@/hooks/ValidateCep";
 import {
+  cardInstallmentsErrorMessage,
+  selectedCardInstallment,
+  useCardInstallmentsHook,
+} from "@/hooks/CardInstallments";
+import {
   cartLineKey,
   formatCartPrice,
   resolveCartLine,
@@ -44,7 +49,6 @@ import {
   checkoutDefaultValues,
   checkoutFormSchema,
   digitsOnly,
-  installmentAmount,
   toCheckoutDraft,
   type CheckoutDraft,
   type CheckoutFormValues,
@@ -65,6 +69,7 @@ export function CheckoutContent() {
   const setQuantity = useSetCartQuantityHook();
   const removeFromCart = useRemoveProductCartHook();
   const [, setCheckoutDraft] = useState<CheckoutDraft | null>(null);
+  const [selectedInstallmentCount, setSelectedInstallmentCount] = useState<number | null>(null);
   const appliedCepDigits = useRef("");
 
   const form = useForm<CheckoutFormValues>({
@@ -128,7 +133,19 @@ export function CheckoutContent() {
   const subtotal = cartQuery.data?.total ?? 0;
   const total = delivery == null ? subtotal : subtotal + delivery;
   const cashLabel = formatCartPrice(currency, total);
-  const installmentLabel = `12x de ${formatCartPrice(currency, installmentAmount(total))}*`;
+  const installmentsReady = cartItems.length > 0 && shippingServiceId.length > 0 && cepDigits.length === 8;
+  const installmentsQuery = useCardInstallmentsHook(cartItems, shippingServiceId, cepDigits);
+  const installmentData =
+    installmentsReady && installmentsQuery.isSuccess && !installmentsQuery.isFetching
+      ? installmentsQuery.data
+      : undefined;
+  const installmentOptions = installmentData?.installments ?? [];
+  const selectedInstallment = selectedCardInstallment(installmentOptions, selectedInstallmentCount);
+  const installmentsPending = installmentsReady && installmentsQuery.isFetching;
+  const installmentsError =
+    installmentsReady && installmentsQuery.isError && !installmentsQuery.isFetching
+      ? cardInstallmentsErrorMessage(installmentsQuery.error)
+      : undefined;
 
   useEffect(() => {
     if (!cepReady || cepFailed) {
@@ -207,6 +224,9 @@ export function CheckoutContent() {
     subtotal,
     delivery,
     pendingLineKey,
+    installment: selectedInstallment
+      ? { count: selectedInstallment.count, installmentValue: selectedInstallment.installmentValue }
+      : null,
     onIncrease: handleIncrease,
     onDecrease: handleDecrease,
   };
@@ -225,6 +245,7 @@ export function CheckoutContent() {
             cityState={quote ? `${quote.city}/${quote.state}` : undefined}
             cepError={cepFailed ? cepErrorMessage(cepQuery.error) : undefined}
             cepConfirmed={Boolean(quote)}
+            cepLoading={quotePending}
           />
 
           <ShippingOptions
@@ -253,7 +274,12 @@ export function CheckoutContent() {
           <PaymentFields
             control={form.control}
             paymentMethod={paymentMethod}
-            installmentLabel={installmentLabel}
+            currency={currency}
+            installments={installmentOptions}
+            selectedCount={selectedInstallment?.count ?? null}
+            installmentsPending={installmentsPending}
+            installmentsError={installmentsError}
+            onInstallmentChange={setSelectedInstallmentCount}
             cashLabel={cashLabel}
             finishDisabled={finishDisabled}
           />
