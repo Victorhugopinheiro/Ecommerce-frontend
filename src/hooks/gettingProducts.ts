@@ -23,7 +23,7 @@ export function useGettingProductsHook({category}: useGettingProductsHookProps) 
                console.log("sem category");
             }
 
-            console.log("response.data.products", response.data.products);
+            
 
             
 
