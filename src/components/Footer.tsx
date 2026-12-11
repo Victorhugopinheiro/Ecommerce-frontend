@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Minus, Music2, Plus } from 'lucide-react'
 import { assets } from '../../public/assets'
 import Image from 'next/image'
@@ -63,6 +64,7 @@ const footerSections: FooterSection[] = [
 ]
 
 function Footer() {
+    const pathname = usePathname()
     const [openSections, setOpenSections] = useState<Record<FooterSectionId, boolean>>({
         institucional: true,
         politicas: true,
@@ -75,6 +77,10 @@ function Footer() {
             ...current,
             [id]: !current[id],
         }))
+    }
+
+    if (pathname.startsWith('/checkout')) {
+        return null
     }
 
     return (

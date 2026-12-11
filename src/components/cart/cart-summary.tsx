@@ -8,9 +8,10 @@ type CartSummaryProps = {
     currency: string;
     total: number;
     canCheckout: boolean;
+    onCheckout: () => void;
 };
 
-export function CartSummary({ currency, total, canCheckout }: CartSummaryProps) {
+export function CartSummary({ currency, total, canCheckout, onCheckout }: CartSummaryProps) {
     return (
         <div className="flex flex-col gap-3">
             <div className="flex items-start justify-between gap-4">
@@ -20,7 +21,13 @@ export function CartSummary({ currency, total, canCheckout }: CartSummaryProps) 
                 </div>
                 <p className="font-medium text-foreground">{formatCartPrice(currency, total)}</p>
             </div>
-            <Button type="button" size="lg" className="w-full" disabled={!canCheckout}>
+            <Button
+                type="button"
+                size="lg"
+                className="w-full"
+                disabled={!canCheckout}
+                onClick={onCheckout}
+            >
                 FINALIZAR COMPRA
             </Button>
         </div>

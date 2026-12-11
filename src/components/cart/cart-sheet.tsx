@@ -2,6 +2,7 @@
 
 import { useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Loader2Icon, ShoppingCartIcon } from "lucide-react";
 import { ShopContext } from "@/context/ShopContext";
 import { AuthContext } from "@/context/authContext";
@@ -55,6 +56,7 @@ function useDesktopCart() {
 }
 
 export function CartSheet() {
+    const router = useRouter();
     const isDesktopCart = useDesktopCart();
     const { authenticated } = useContext(AuthContext)!;
     const {
@@ -207,6 +209,10 @@ export function CartSheet() {
                                 currency={currency}
                                 total={data?.total ?? 0}
                                 canCheckout={lines.length > 0}
+                                onCheckout={() => {
+                                    setCartToggle(false);
+                                    router.push("/checkout");
+                                }}
                             />
                         </SheetFooter>
                     </>

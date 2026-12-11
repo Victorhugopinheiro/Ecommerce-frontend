@@ -1,6 +1,7 @@
 'use client'
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import cavernaNerds from '../../public/LogoGta.jpg'
 import dropdownIcon from '../../public/dropdown_icon.png'
@@ -31,7 +32,7 @@ const categoryLinks = [
 ]
 
 const Navbar = () => {
-
+    const pathname = usePathname();
     const [controlMenu, setControlMenu] = useState(false)
     const { cartToggle, setCartToggle } = useContext(ShopContext)!;
     const { authenticated } = useContext(AuthContext)!;
@@ -44,6 +45,10 @@ const Navbar = () => {
         return total + item.quantity;
     }, 0);
 
+
+    if (pathname.startsWith("/checkout")) {
+        return null;
+    }
 
     return (
         <div className='relative bg-black   w-full'>
