@@ -1,0 +1,76 @@
+"use client";
+
+import type { Control } from "react-hook-form";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FieldGroup } from "@/components/ui/field";
+import { maskCep, type CheckoutFormValues } from "@/app/checkout/checkout-schema";
+import { CheckoutTextField } from "@/app/checkout/_components/text-field";
+import { Truck } from "lucide-react";
+
+type AddressFieldsProps = {
+    control: Control<CheckoutFormValues>;
+    cityState?: string;
+    cepError?: string;
+    cepConfirmed?: boolean;
+};
+
+export function AddressFields({ control, cityState, cepError, cepConfirmed = false }: AddressFieldsProps) {
+    return (
+        <Card className="ring-0">
+            <CardHeader>
+                <CardTitle className="text-lg font-bold flex items-center gap-2"> <Truck size={20} className="" /> Entrega </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <FieldGroup>
+                    <FieldGroup className="sm:flex-row sm:items-start">
+                        <CheckoutTextField
+                            control={control}
+                            name="zipCode"
+                            id="checkout-cep"
+                            label="CEP*"
+                            autoComplete="postal-code"
+                            inputMode="numeric"
+                            mask={maskCep}
+                            externalError={cepError}
+                            confirmed={cepConfirmed}
+                            className="sm:w-56 sm:shrink-0"
+                        />
+                        {cityState ? (
+                            <p className="flex min-h-14 items-center text-sm text-foreground">{cityState}</p>
+                        ) : null}
+                    </FieldGroup>
+                    <FieldGroup className="grid grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(8.5rem,1fr)]">
+                        <CheckoutTextField
+                            control={control}
+                            name="street"
+                            id="checkout-street"
+                            label="Endereço*"
+                            autoComplete="address-line1"
+                        />
+                        <CheckoutTextField
+                            control={control}
+                            name="number"
+                            id="checkout-number"
+                            label="Número*"
+                        />
+                    </FieldGroup>
+                    <FieldGroup className="grid grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(8.5rem,1fr)]">
+                        <CheckoutTextField
+                            control={control}
+                            name="neighborhood"
+                            id="checkout-neighborhood"
+                            label="Bairro*"
+                        />
+                        <CheckoutTextField
+                            control={control}
+                            name="complement"
+                            id="checkout-complement"
+                            label="Complemento"
+                            autoComplete="address-line2"
+                        />
+                    </FieldGroup>
+                </FieldGroup>
+            </CardContent>
+        </Card>
+    );
+}
