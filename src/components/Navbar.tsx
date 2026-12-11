@@ -14,6 +14,7 @@ import SearchMobile from './SearchMobile'
 import { Menu, ShoppingCart, User, } from 'lucide-react'
 import { ShoppingBag } from 'lucide-react'
 import Image from 'next/image'
+import { AccountMenuDialog } from '@/components/account-menu-dialog'
 import { CartSheet } from '@/components/cart/cart-sheet'
 import { useGettingProductCartHook } from '@/hooks/GettingProductCart'
 const categoryMenus = [
@@ -35,7 +36,7 @@ const Navbar = () => {
     const pathname = usePathname();
     const [controlMenu, setControlMenu] = useState(false)
     const { cartToggle, setCartToggle } = useContext(ShopContext)!;
-    const { authenticated } = useContext(AuthContext)!;
+    const { authenticated, user } = useContext(AuthContext)!;
     const { data } = useGettingProductCartHook(authenticated);
     const items = data?.cart ?? [];
 
@@ -60,28 +61,13 @@ const Navbar = () => {
                         <div className='flex gap-5 items-center'>
 
 
-                            <div className='group relative'>
-                                {authenticated ? <>
-
-                                    <User color="white" size={25} className=' cursor-pointer' />
-
-                                    <div className='group-hover:block hidden absolute dropdown-menu right-0 pt-4'>
-                                        <div className='flex flex-col gap-2 w-36 py-3 px-5 bg-white text-black'>
-                                            <Link href={'/'} className='cursor-pointer hover:text-green-700'>Meu Perfil</Link>
-                                            <Link href={'/orders'} className='cursor-pointer hover:text-green-700'>Pedidos</Link>
-                                            <p  className='cursor-pointer hover:text-green-700'>Sair</p>
-                                        </div>
-                                    </div>
-                                </>
-                                    : <>
-                                        <Link href={'/login'}>
-                                            <User color="white" size={25} className='cursor-pointer' />
-                                        </Link>
-
-
-
-                                    </>}
-                            </div>
+                            {authenticated ? (
+                                <AccountMenuDialog name={user?.name} email={user?.email} />
+                            ) : (
+                                <Link href={'/login'} aria-label="Entrar">
+                                    <User color="white" size={25} className='cursor-pointer' />
+                                </Link>
+                            )}
 
                             <button
                                 type="button"
@@ -90,8 +76,7 @@ const Navbar = () => {
                                 aria-label="Abrir carrinho"
                             >
                                 <ShoppingCart color="white" size={25} />
-                                <p className='absolute right-1.25 bottom-1.25 w-4 text-center leading-4 bg-green-700
-                     text-black rounded-full aspect-square text-[8px]'>{items.length}</p>
+                                <p className='absolute right-1.25 bottom-1.25 w-4 text-center leading-4 bg-green-700 text-black rounded-full aspect-square text-[8px]'>{items.length}</p>
                             </button>
 
                             <Menu color="white" onClick={() => setControlMenu(true)} className='w-5 md:hidden' />
