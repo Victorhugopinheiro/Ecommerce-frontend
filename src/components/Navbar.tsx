@@ -38,12 +38,6 @@ const Navbar = () => {
     const { authenticated } = useContext(AuthContext)!;
     const { data } = useGettingProductCartHook(authenticated);
     const items = data?.cart ?? [];
-    const itemCount = items.reduce((total, item) => {
-        if (typeof item.quantity !== "number" || item.quantity < 1) {
-            return total;
-        }
-        return total + item.quantity;
-    }, 0);
 
 
     if (pathname.startsWith("/checkout")) {
@@ -96,8 +90,8 @@ const Navbar = () => {
                                 aria-label="Abrir carrinho"
                             >
                                 <ShoppingCart color="white" size={25} />
-                                <p className='absolute right-[-5px] bottom-[-5spx] w-4 text-center leading-4 bg-green-700
-                     text-black rounded-full aspect-square text-[8px]'>{itemCount}</p>
+                                <p className='absolute right-1.25 bottom-1.25 w-4 text-center leading-4 bg-green-700
+                     text-black rounded-full aspect-square text-[8px]'>{items.length}</p>
                             </button>
 
                             <Menu color="white" onClick={() => setControlMenu(true)} className='w-5 md:hidden' />
