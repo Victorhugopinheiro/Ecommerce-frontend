@@ -41,7 +41,7 @@ import {
   maskExpiry,
   type CheckoutFormValues,
   type PaymentMethod,
-} from "@/app/checkout/checkout-schema";
+} from "@/app/(withNav)/checkout/checkout-schema";
 
 type PaymentFieldsProps = {
   control: Control<CheckoutFormValues>;
