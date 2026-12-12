@@ -53,12 +53,12 @@ import {
   type CheckoutDraft,
   type CheckoutFormValues,
   type CheckoutItem,
-} from "@/app/checkout/checkout-schema";
-import { ContactFields } from "@/app/checkout/_components/contact-fields";
-import { AddressFields } from "@/app/checkout/_components/address-fields";
-import { ShippingOptions } from "@/app/checkout/_components/shipping-options";
-import { PaymentFields } from "@/app/checkout/_components/payment-fields";
-import { CheckoutSummary } from "@/app/checkout/_components/checkout-summary";
+} from "@/app/(withNav)/checkout/checkout-schema";
+import { ContactFields } from "@/app/(withNav)/checkout/_components/contact-fields";
+import { AddressFields } from "@/app/(withNav)/checkout/_components/address-fields";
+import { ShippingOptions } from "@/app/(withNav)/checkout/_components/shipping-options";
+import { PaymentFields } from "@/app/(withNav)/checkout/_components/payment-fields";
+import { CheckoutSummary } from "@/app/(withNav)/checkout/_components/checkout-summary";
 
 const WHATSAPP_URL = "https://wa.me/5511970650641";
 

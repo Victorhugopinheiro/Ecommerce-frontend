@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import api from "@/service/api";
-import type { CheckoutItem } from "@/app/checkout/checkout-schema";
+import type { CheckoutItem } from "@/app/(withNav)/checkout/checkout-schema";
 
 export type ShippingOption = {
     serviceId: string;

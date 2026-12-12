@@ -1,10 +1,10 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import Tittle from "../../../../components/Tittle";
-import { ShopContext } from "../../../../context/ShopContext";
-import ImgModel from "../../../../components/imgModel";
-import { Product as ProductProps } from "../../../../types/mongoose.gen";
+import Tittle from "@/components/Tittle";
+import { ShopContext } from "@/context/ShopContext";
+import ImgModel from "@/components/imgModel";
+import { Product as ProductProps } from "@/types/mongoose.gen";
 import {
     Carousel,
     CarouselContent,

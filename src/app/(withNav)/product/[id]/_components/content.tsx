@@ -17,8 +17,8 @@ import {
 } from "lucide-react";
 
 
-import quality_icon from "../../../../../public/quality_icon.png";
-import { ShopContext } from "../../../../context/ShopContext";
+import quality_icon from "../../../../../../public/quality_icon.png";
+import { ShopContext } from "@/context/ShopContext";
 import RelatedProducts from "./RelatedProducts";
 import { CustomerReviews } from "./customer-reviews";
 import { ProductDescription } from "./product-description";

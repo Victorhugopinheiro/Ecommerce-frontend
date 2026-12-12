@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CheckoutContent } from "@/app/checkout/_components/content";
+import { CheckoutContent } from "@/app/(withNav)/checkout/_components/content";
 
 export const metadata: Metadata = {
     title: "Finalizar compra",

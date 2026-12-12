@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { z } from "zod";
 import api from "@/service/api";
-import type { CheckoutItem } from "@/app/checkout/checkout-schema";
+import type { CheckoutItem } from "@/app/(withNav)/checkout/checkout-schema";
 
 export const cardInstallmentSchema = z.object({
     count: z.number().int().positive(),

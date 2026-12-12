@@ -3,8 +3,8 @@
 import type { Control } from "react-hook-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
-import { maskCep, type CheckoutFormValues } from "@/app/checkout/checkout-schema";
-import { CheckoutTextField } from "@/app/checkout/_components/text-field";
+import { maskCep, type CheckoutFormValues } from "@/app/(withNav)/checkout/checkout-schema";
+import { CheckoutTextField } from "@/app/(withNav)/checkout/_components/text-field";
 import { Truck } from "lucide-react";
 
 type AddressFieldsProps = {
