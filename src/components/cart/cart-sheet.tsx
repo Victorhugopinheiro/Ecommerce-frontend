@@ -1,11 +1,9 @@
 "use client";
 
 import { useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2Icon, ShoppingCartIcon } from "lucide-react";
 import { ShopContext } from "@/context/ShopContext";
-import { AuthContext } from "@/context/authContext";
 import { useGettingProductCartHook } from "@/hooks/GettingProductCart";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -58,7 +56,6 @@ function useDesktopCart() {
 export function CartSheet() {
     const router = useRouter();
     const isDesktopCart = useDesktopCart();
-    const { authenticated } = useContext(AuthContext)!;
     const {
         currency,
         cartToggle,
@@ -66,7 +63,7 @@ export function CartSheet() {
         fetchedProducts,
     } = useContext(ShopContext)!;
 
-    const { data, isPending, isError } = useGettingProductCartHook(authenticated);
+    const { data, isPending, isError } = useGettingProductCartHook();
     const items = data?.cart ?? [];
 
     const setQuantity = useSetCartQuantityHook();
@@ -144,28 +141,26 @@ export function CartSheet() {
             >
                 <SheetHeader className="flex-row items-center gap-2 pr-12">
                     <SheetTitle>Carrinho</SheetTitle>
-                    {authenticated ? <Badge variant="secondary">{itemCount}</Badge> : null}
-                    {authenticated ? null : (
-                        <SheetDescription className="sr-only">
-                            Entre na sua conta para ver o carrinho
-                        </SheetDescription>
-                    )}
+                    <Badge variant="secondary">{itemCount}</Badge>
+                    <SheetDescription className="sr-only">
+                        Produtos do carrinho
+                    </SheetDescription>
                 </SheetHeader>
 
                 <ScrollArea className="min-h-0 flex-1">
                     <div className="flex flex-col gap-4 px-4 pb-4">
-                        {authenticated && isPending ? (
+                        {isPending ? (
                             <CartStatusState
                                 title="Carregando carrinho"
                                 description="Buscando os produtos do seu carrinho."
                                 icon={<Loader2Icon className="animate-spin" />}
                             />
-                        ) : authenticated && isError ? (
+                        ) : isError ? (
                             <CartStatusState
                                 title="Não foi possível carregar o carrinho"
                                 description="Tente abrir o carrinho de novo."
                             />
-                        ) : authenticated && lines.length > 0 ? (
+                        ) : lines.length > 0 ? (
                             lines.map((line, index) => (
                                 <div
                                     key={cartLineKey(line.productId, line.size, line.model)}
@@ -185,10 +180,10 @@ export function CartSheet() {
                                 </div>
                             ))
                         ) : (
-                            <CartEmptyState authenticated={authenticated} />
+                            <CartEmptyState />
                         )}
 
-                        {authenticated && !isPending && !isError ? (
+                        {!isPending && !isError ? (
                             <BuyTogether
                                 products={suggestions}
                                 currency={currency}
@@ -201,7 +196,7 @@ export function CartSheet() {
                     </div>
                 </ScrollArea>
 
-                {authenticated && !isPending && !isError ? (
+                {!isPending && !isError ? (
                     <>
                         <Separator />
                         <SheetFooter>
@@ -242,23 +237,7 @@ function CartStatusState({
     );
 }
 
-function CartEmptyState({ authenticated }: { authenticated: boolean }) {
-    if (!authenticated) {
-        return (
-            <Empty>
-                <EmptyHeader>
-                    <EmptyMedia variant="icon">
-                        <ShoppingCartIcon />
-                    </EmptyMedia>
-                    <EmptyTitle>Entre para ver o carrinho</EmptyTitle>
-                    <EmptyDescription>
-                        <Link href="/login">Fazer login</Link> para adicionar produtos.
-                    </EmptyDescription>
-                </EmptyHeader>
-            </Empty>
-        );
-    }
-
+function CartEmptyState() {
     return (
         <Empty>
             <EmptyHeader>

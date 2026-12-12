@@ -1,5 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import api from "@/service/api";
+import { guestSession, isUnauthorized, sessionQueryKey } from "@/lib/session";
 
 type UserOrderShippingAddress = {
     street: string;
@@ -59,23 +60,29 @@ type UserOrdersResponse = {
     orders: UserOrder[];
 };
 
-export function useGettingUserOrdersHook(enabled: boolean, userId?: string) {
+export function useGettingUserOrdersHook() {
+    const queryClient = useQueryClient();
+
     return useQuery({
-        queryKey: ["user-orders", userId ?? "session"],
-        enabled,
+        queryKey: ["user-orders"],
         retry: false,
+        refetchOnMount: "always",
         queryFn: async () => {
-            const response = await api.post<UserOrdersResponse>(
-                "/api/orders/user-orders",
-                userId ? { userId } : {},
-            );
+            try {
+                const response = await api.post<UserOrdersResponse>("/api/orders/user-orders", {});
 
-            if (!response.data.success || !Array.isArray(response.data.orders)) {
-                throw new Error("Erro ao carregar pedidos.");
+                if (!response.data.success || !Array.isArray(response.data.orders)) {
+                    throw new Error("Erro ao carregar pedidos.");
+                }
+
+                return response.data.orders;
+            } catch (error) {
+                if (isUnauthorized(error)) {
+                    queryClient.setQueryData(sessionQueryKey, guestSession);
+                }
+
+                throw error;
             }
-
-            return response.data.orders;
         },
-        
     });
 }

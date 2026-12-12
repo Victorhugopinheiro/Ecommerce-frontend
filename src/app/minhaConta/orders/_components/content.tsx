@@ -1,8 +1,8 @@
 "use client";
 
-import { useContext, useState } from "react";
+import { useState } from "react";
 import axios from "axios";
-import { AuthContext } from "@/context/authContext";
+import { AccountAccess } from "@/app/minhaConta/_components/account-access";
 import { useAddProductCartHook } from "@/hooks/AddProductCart";
 import { useGettingProductsHook } from "@/hooks/gettingProducts";
 import { useGettingUserOrdersHook, type UserOrder } from "@/hooks/GettingUserOrders";
@@ -48,11 +48,18 @@ function orderImage(products: Product[] | undefined, order: UserOrder) {
 }
 
 export function OrdersContent() {
-    const { authenticated, user } = useContext(AuthContext);
-    const { data: orders = [], isLoading, isError, error } = useGettingUserOrdersHook(
-        authenticated,
-        user?._id,
+    return (
+        <AccountAccess
+            title="Entre na sua conta"
+            description="Seus pedidos aparecem aqui depois do login."
+        >
+            <OrdersList />
+        </AccountAccess>
     );
+}
+
+function OrdersList() {
+    const { data: orders = [], isLoading, isError, error } = useGettingUserOrdersHook();
     const isUnauthorized = isError && axios.isAxiosError(error) && error.response?.status === 401;
     const { data: products } = useGettingProductsHook({ category: null });
     const { mutateAsync } = useAddProductCartHook();
@@ -81,17 +88,8 @@ export function OrdersContent() {
         }
     }
 
-    if (!authenticated || isUnauthorized) {
-        return (
-            <div className="flex-1  px-4 py-8">
-                <Empty>
-                    <EmptyHeader>
-                        <EmptyTitle>Entre na sua conta</EmptyTitle>
-                        <EmptyDescription>Seus pedidos aparecem aqui depois do login.</EmptyDescription>
-                    </EmptyHeader>
-                </Empty>
-            </div>
-        );
+    if (isUnauthorized) {
+        return null;
     }
 
     if (isLoading) {
