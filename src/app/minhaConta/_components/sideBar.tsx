@@ -15,10 +15,7 @@ export default function SideBar() {
             label: "Perfil",
             href: "/minhaConta/profile",
         },
-        {
-            label: "Política de Envio",
-            href: "/minhaConta/politica-de-envio",
-        },
+        
     ]
 
     return (

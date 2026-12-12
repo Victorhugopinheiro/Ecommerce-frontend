@@ -13,7 +13,7 @@ export function SiteNavbar() {
           href="/"
           className="text-lg font-semibold italic tracking-[0.16em] text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          ALPHA
+          CARVERNADONERD
         </Link>
         <Button
           variant="outline"

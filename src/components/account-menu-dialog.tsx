@@ -16,10 +16,8 @@ import {
 import { Separator } from "@/components/ui/separator"
 
 const accountLinks = [
-    { label: "Pedidos", href: "/orders" },
-    { label: "Perfil", href: "/perfil" },
-    { label: "Política de Envio", href: "/politica-de-envio" },
-    
+    { label: "Pedidos", href: "/minhaConta/orders" },
+    { label: "Perfil", href: "/minhaConta/profile" },
 ] as const
 
 type AccountMenuDialogProps = {

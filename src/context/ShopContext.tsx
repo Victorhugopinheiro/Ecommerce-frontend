@@ -1,8 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { AuthContext } from "./authContext";
 import axios from "axios";
 import { useGettingProductCartHook } from "@/hooks/GettingProductCart";
 import { useAddProductCartHook } from "@/hooks/AddProductCart";
@@ -57,9 +56,7 @@ const emptyCart: CartItem[] = [];
 export const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
 export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
-    const { authenticated } = useContext(AuthContext)!;
-
-    const { data: fetchedProductCart } = useGettingProductCartHook(authenticated);
+    const { data: fetchedProductCart } = useGettingProductCartHook();
 
     const { mutate: addToCartMutation } = useAddProductCartHook();
     const { mutateAsync: removeFromCart } = useRemoveProductCartHook();
@@ -94,8 +91,6 @@ export const ShopProvider = ({ children }: { children: React.ReactNode }) => {
     }
 
     const removeProduct = async (productId: string, size: string) => {
-        if (!authenticated) return;
-
         const line = cart.find((item) => item.productId === productId && item.size === size);
         const lineQuantity = line?.quantity ?? 1;
 

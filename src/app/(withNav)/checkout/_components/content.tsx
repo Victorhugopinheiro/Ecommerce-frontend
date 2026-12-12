@@ -19,7 +19,6 @@ import {
   ShoppingCartIcon,
 } from "lucide-react";
 import { toast } from "react-toastify";
-import { AuthContext } from "@/context/authContext";
 import { ShopContext } from "@/context/ShopContext";
 import { useGettingProductCartHook } from "@/hooks/GettingProductCart";
 import { useRemoveProductCartHook } from "@/hooks/RemoveProductCart";
@@ -63,9 +62,8 @@ import { CheckoutSummary } from "@/app/(withNav)/checkout/_components/checkout-s
 const WHATSAPP_URL = "https://wa.me/5511970650641";
 
 export function CheckoutContent() {
-  const { authenticated } = useContext(AuthContext);
   const { currency, fetchedProducts } = useContext(ShopContext)!;
-  const cartQuery = useGettingProductCartHook(authenticated);
+  const cartQuery = useGettingProductCartHook();
   const setQuantity = useSetCartQuantityHook();
   const removeFromCart = useRemoveProductCartHook();
   const [, setCheckoutDraft] = useState<CheckoutDraft | null>(null);
@@ -314,7 +312,6 @@ export function CheckoutContent() {
   }
 
   const showsOrder =
-    authenticated &&
     !cartQuery.isPending &&
     !cartQuery.isError &&
     lines.length > 0;

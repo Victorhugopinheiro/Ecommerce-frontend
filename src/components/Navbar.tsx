@@ -7,16 +7,15 @@ import cavernaNerds from '../../public/LogoGta.jpg'
 import dropdownIcon from '../../public/dropdown_icon.png'
 import { useContext, useState } from 'react'
 import { ShopContext } from '../context/ShopContext'
-import { AuthContext } from '../context/authContext'
+import { useAuth } from '../context/authContext'
 import SecondNavbar from './SecondNavbar'
 import Search from './Search'
 import SearchMobile from './SearchMobile'
-import { Menu, ShoppingCart, User, } from 'lucide-react'
-import { ShoppingBag } from 'lucide-react'
+import { Handbag, Menu, ShoppingCart } from 'lucide-react'
 import Image from 'next/image'
 import { AccountMenuDialog } from '@/components/account-menu-dialog'
+import { LoginIconButton } from '@/components/login-dialog'
 import { CartSheet } from '@/components/cart/cart-sheet'
-import { useGettingProductCartHook } from '@/hooks/GettingProductCart'
 const categoryMenus = [
     {
         label: 'COLEÇÃO',
@@ -36,9 +35,7 @@ const Navbar = () => {
     const pathname = usePathname();
     const [controlMenu, setControlMenu] = useState(false)
     const { cartToggle, setCartToggle } = useContext(ShopContext)!;
-    const { authenticated, user } = useContext(AuthContext)!;
-    const { data } = useGettingProductCartHook(authenticated);
-    const items = data?.cart ?? [];
+    const { status, person } = useAuth();
 
 
     if (pathname.startsWith("/checkout")) {
@@ -61,12 +58,10 @@ const Navbar = () => {
                         <div className='flex gap-5 items-center'>
 
 
-                            {authenticated ? (
-                                <AccountMenuDialog name={user?.name} email={user?.email} />
+                            {status === "authenticated" && person ? (
+                                <AccountMenuDialog name={person.name} email={person.email} />
                             ) : (
-                                <Link href={'/login'} aria-label="Entrar">
-                                    <User color="white" size={25} className='cursor-pointer' />
-                                </Link>
+                                <LoginIconButton />
                             )}
 
                             <button
@@ -75,8 +70,8 @@ const Navbar = () => {
                                 className="relative"
                                 aria-label="Abrir carrinho"
                             >
-                                <ShoppingCart color="white" size={25} />
-                                <p className='absolute right-1.25 bottom-1.25 w-4 text-center leading-4 bg-green-700 text-black rounded-full aspect-square text-[8px]'>{items.length}</p>
+                                <Handbag color="white" size={25} />
+                                <p className='absolute -right-1.25 bottom-1.25 w-4 text-center leading-4 bg-blue-200 text-black rounded-full aspect-square text-[12px]'>0</p>
                             </button>
 
                             <Menu color="white" onClick={() => setControlMenu(true)} className='w-5 md:hidden' />

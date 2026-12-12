@@ -11,10 +11,9 @@ type ProductCartResponse = {
 };
 
 
-export function useGettingProductCartHook(enabled: boolean) {
+export function useGettingProductCartHook() {
     return useQuery({
         queryKey: ['getting-product-cart'],
-        enabled,
         queryFn: async () => {
             const response = await api.get<ProductCartResponse>('/api/cart/items');
 
