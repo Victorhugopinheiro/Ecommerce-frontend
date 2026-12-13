@@ -1,11 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import Link from "next/link";
 import {
   useFilterProductsByWord,
   type FilteredProduct,
 } from "@/hooks/filterProductsByWord";
+import { ShopContext } from "@/context/ShopContext";
 
 type ProductSearchResultsProps = {
   word: string;
@@ -62,6 +63,7 @@ export function ProductSearchResults({ word }: ProductSearchResultsProps) {
     isError,
     isFetching,
   } = useFilterProductsByWord(word);
+  const { setSearch } = useContext(ShopContext)!;
 
   if (typedWord.length === 0) {
     return null;
@@ -107,6 +109,9 @@ export function ProductSearchResults({ word }: ProductSearchResultsProps) {
           return (
             <li key={product._id}>
               <Link
+                onClick={() => {
+                  setSearch!("");
+                }}
                 href={`/product/${product._id}`}
                 className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50"
               >
