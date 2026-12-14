@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -58,11 +59,14 @@ import { AddressFields } from "@/app/(withNav)/checkout/_components/address-fiel
 import { ShippingOptions } from "@/app/(withNav)/checkout/_components/shipping-options";
 import { PaymentFields } from "@/app/(withNav)/checkout/_components/payment-fields";
 import { CheckoutSummary } from "@/app/(withNav)/checkout/_components/checkout-summary";
+import { useCreatePixOrderHook } from "@/hooks/CreatePixOrder";
 
 const WHATSAPP_URL = "https://wa.me/5511970650641";
 
 export function CheckoutContent() {
+  const router = useRouter();
   const { currency, fetchedProducts } = useContext(ShopContext)!;
+  const createPixOrder = useCreatePixOrderHook();
   const cartQuery = useGettingProductCartHook();
   const setQuantity = useSetCartQuantityHook();
   const removeFromCart = useRemoveProductCartHook();
@@ -210,12 +214,21 @@ export function CheckoutContent() {
   function handleValid(values: CheckoutFormValues) {
     if (!quote) return;
 
-    setCheckoutDraft(toCheckoutDraft(values, cartItems, quote.zipCode));
+    const draft = toCheckoutDraft(values, cartItems, quote.zipCode);
+    setCheckoutDraft(draft);
+
+    if (values.paymentMethod === "PIX") {
+      createPixOrder.mutate(draft, {
+        onSuccess: () => router.push("/pagamento/pix"),
+      });
+      return;
+    }
+
     toast.success("Dados conferidos.");
   }
 
   const pendingLineKey = pendingKey(setQuantity, removeFromCart);
-  const finishDisabled = quotePending || !selectedShipping;
+  const finishDisabled = quotePending || !selectedShipping || createPixOrder.isPending;
   const summaryProps = {
     lines,
     currency,
