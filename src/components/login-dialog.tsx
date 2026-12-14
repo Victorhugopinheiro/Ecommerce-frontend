@@ -79,9 +79,9 @@ export function LoginDialog() {
                         Faça seu login ou cadastre-se.
                     </DialogDescription>
                 </DialogHeader>
-                <Card className="font-(family-name:--font-geist-sans) text-foreground">
+                <Card className="text-foreground">
                     <CardHeader className="pr-12">
-                        <CardTitle className="font-(family-name:--font-geist-sans) text-base font-semibold lg:text-base">
+                        <CardTitle className="text-base font-semibold lg:text-base">
                             Boas vindas!
                         </CardTitle>
                         <CardDescription className="text-foreground">

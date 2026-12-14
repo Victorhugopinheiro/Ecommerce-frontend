@@ -19,7 +19,7 @@ export default function StackedTitle({
   return (
     <h2
       className={cn(
-        "flex w-fit flex-col font-[family-name:var(--font-geist-sans)] text-5xl font-black uppercase leading-[0.8] tracking-tight text-white md:text-6xl",
+        "flex w-fit flex-col font-sans text-5xl font-black uppercase leading-[0.8] tracking-tight text-white md:text-6xl",
         bare ? "items-center" : "items-start bg-display px-3 py-2",
         className,
       )}
