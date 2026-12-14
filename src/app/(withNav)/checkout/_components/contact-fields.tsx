@@ -15,13 +15,15 @@ export function ContactFields({ control }: ContactFieldsProps) {
     return (
         <Card className="ring-0">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2  font-bold">
-                    <User size={20} aria-hidden />
-                    Contato
-                </CardTitle>
+                <div className="ml-auto w-11/12">
+                    <CardTitle className="flex items-center gap-2 font-bold">
+                        <User size={20} aria-hidden />
+                        Contato
+                    </CardTitle>
+                </div>
             </CardHeader>
             <CardContent>
-                <FieldGroup className="w-11/12">
+                <FieldGroup className="ml-auto w-11/12 gap-2">
                     <CheckoutTextField
                         control={control}
                         name="email"
@@ -37,23 +39,25 @@ export function ContactFields({ control }: ContactFieldsProps) {
                         label="Nome completo*"
                         autoComplete="name"
                     />
-                    <CheckoutTextField
-                        control={control}
-                        name="phone"
-                        id="checkout-phone"
-                        label="Celular*"
-                        autoComplete="tel"
-                        inputMode="tel"
-                        mask={maskPhone}
-                    />
-                    <CheckoutTextField
-                        control={control}
-                        name="cpf"
-                        id="checkout-cpf"
-                        label="CPF*"
-                        inputMode="numeric"
-                        mask={maskCpf}
-                    />
+                    <FieldGroup className="grid grid-cols-1 gap-2! sm:grid-cols-2">
+                        <CheckoutTextField
+                            control={control}
+                            name="phone"
+                            id="checkout-phone"
+                            label="Celular*"
+                            autoComplete="tel"
+                            inputMode="tel"
+                            mask={maskPhone}
+                        />
+                        <CheckoutTextField
+                            control={control}
+                            name="cpf"
+                            id="checkout-cpf"
+                            label="CPF*"
+                            inputMode="numeric"
+                            mask={maskCpf}
+                        />
+                    </FieldGroup>
                 </FieldGroup>
             </CardContent>
         </Card>

@@ -81,7 +81,7 @@ export function CheckoutTextField<T extends FieldValues>({
                                     onBlur={field.onBlur}
                                     onValueChange={(value) => field.onChange(mask ? mask(value) : value)}
                                     aria-invalid={invalid || undefined}
-                                    className="h-6 w-full translate-y-0 rounded-none border-0 bg-transparent px-0 py-0 font-normal shadow-none select-text group-focus-within/field-label:translate-y-2 group-data-[filled=true]/field-label:translate-y-2 focus-visible:border-transparent focus-visible:ring-0 aria-invalid:border-0 aria-invalid:ring-0 dark:bg-transparent dark:aria-invalid:border-0 dark:aria-invalid:ring-0"
+                                    className="h-7 w-full translate-y-0 rounded-none border-0 bg-transparent px-0 py-0 text-base leading-6 font-normal shadow-none select-text group-focus-within/field-label:translate-y-2 group-data-[filled=true]/field-label:translate-y-2 focus-visible:border-transparent focus-visible:ring-0 aria-invalid:border-0 aria-invalid:ring-0 md:text-base dark:bg-transparent dark:aria-invalid:border-0 dark:aria-invalid:ring-0"
                                 />
                             </span>
                             {loading ? (
