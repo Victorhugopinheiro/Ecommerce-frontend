@@ -49,6 +49,7 @@ import {
   checkoutDefaultValues,
   checkoutFormSchema,
   digitsOnly,
+  toCardCheckoutDraft,
   toCheckoutDraft,
   type CheckoutDraft,
   type CheckoutFormValues,
@@ -59,15 +60,27 @@ import { AddressFields } from "@/app/(withNav)/checkout/_components/address-fiel
 import { ShippingOptions } from "@/app/(withNav)/checkout/_components/shipping-options";
 import { PaymentFields } from "@/app/(withNav)/checkout/_components/payment-fields";
 import { CheckoutSummary } from "@/app/(withNav)/checkout/_components/checkout-summary";
+import { OrderPendingDialog } from "@/app/(withNav)/checkout/_components/order-pending-dialog";
+import { useCreateCardOrderHook } from "@/hooks/CreateCardOrder";
 import { useCreatePixOrderHook } from "@/hooks/CreatePixOrder";
 
 const WHATSAPP_URL = "https://wa.me/5511970650641";
+
+function subscribeHydration() {
+  return () => {};
+}
+
+function useIsHydrated() {
+  return useSyncExternalStore(subscribeHydration, () => true, () => false);
+}
 
 export function CheckoutContent() {
   const router = useRouter();
   const { currency, fetchedProducts } = useContext(ShopContext)!;
   const createPixOrder = useCreatePixOrderHook();
+  const createCardOrder = useCreateCardOrderHook();
   const cartQuery = useGettingProductCartHook();
+  const hydrated = useIsHydrated();
   const setQuantity = useSetCartQuantityHook();
   const removeFromCart = useRemoveProductCartHook();
   const [, setCheckoutDraft] = useState<CheckoutDraft | null>(null);
@@ -212,7 +225,7 @@ export function CheckoutContent() {
   }
 
   function handleValid(values: CheckoutFormValues) {
-    if (!quote) return;
+    if (!quote || !selectedShipping) return;
 
     const draft = toCheckoutDraft(values, cartItems, quote.zipCode);
     setCheckoutDraft(draft);
@@ -224,11 +237,53 @@ export function CheckoutContent() {
       return;
     }
 
+    if (values.paymentMethod === "CREDIT_CARD") {
+      const complement = values.complement.trim();
+      const cardDraft = toCardCheckoutDraft(
+        values,
+        cartItems,
+        quote.zipCode,
+        selectedInstallment?.count ?? 1,
+      );
+      createCardOrder.mutate(
+        {
+          draft: cardDraft,
+          display: {
+            email: values.email.trim(),
+            items: lines.map((line) => ({
+              name: line.name,
+              quantity: line.quantity,
+              price: line.price,
+              ...(line.image ? { image: line.image } : {}),
+            })),
+            address: {
+              street: values.street.trim(),
+              number: values.number.trim(),
+              neighborhood: values.neighborhood.trim(),
+              ...(complement ? { complement } : {}),
+              city: quote.city,
+              state: quote.state,
+              zipCode: quote.zipCode,
+            },
+            deadlineDays: Math.round(selectedShipping.deadline),
+            currency,
+            total: selectedInstallment?.total ?? subtotal + selectedShipping.price,
+          },
+        },
+        { onSuccess: () => router.push("/pagamento/confirmado") },
+      );
+      return;
+    }
+
     toast.success("Dados conferidos.");
   }
 
   const pendingLineKey = pendingKey(setQuantity, removeFromCart);
-  const finishDisabled = quotePending || !selectedShipping || createPixOrder.isPending;
+  const orderPending = createPixOrder.isPending || createCardOrder.isPending;
+  const orderPendingTitle = createPixOrder.isPending
+    ? "Gerando o PIX"
+    : "Processando o pagamento";
+  const finishDisabled = quotePending || !selectedShipping || orderPending;
   const summaryProps = {
     lines,
     currency,
@@ -244,7 +299,7 @@ export function CheckoutContent() {
 
   let body: ReactNode = (
     <div className="lg:grid lg:min-h-[calc(100dvh-2.75rem)] lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,1fr)]">
-      <div className="px-4 py-6 sm:px-6 lg:py-10 lg:pr-16">
+      <div className="px-4 py-6 sm:px-6 lg:py-10 lg:pr-8">
         <form
           className="mx-auto flex w-full max-w-3xl flex-col gap-6 lg:mr-0 lg:ml-auto"
           noValidate
@@ -293,6 +348,7 @@ export function CheckoutContent() {
             onInstallmentChange={setSelectedInstallmentCount}
             cashLabel={cashLabel}
             finishDisabled={finishDisabled}
+            submitting={orderPending}
           />
         </form>
       </div>
@@ -303,7 +359,15 @@ export function CheckoutContent() {
       </aside>
     </div>
   );
-  if (cartQuery.isError) {
+  if (!hydrated || cartQuery.isPending) {
+    body = (
+      <AccessState
+        title="Carregando carrinho"
+        description="Buscando os produtos do seu carrinho."
+        icon={<Loader2Icon className="animate-spin" />}
+      />
+    );
+  } else if (cartQuery.isError) {
     body = (
       <AccessState
         title="Não foi possível carregar o carrinho"
@@ -325,6 +389,7 @@ export function CheckoutContent() {
   }
 
   const showsOrder =
+    hydrated &&
     !cartQuery.isPending &&
     !cartQuery.isError &&
     lines.length > 0;
@@ -342,6 +407,7 @@ export function CheckoutContent() {
       ) : (
         <div className="mx-auto w-full max-w-3xl px-4 py-6">{body}</div>
       )}
+      <OrderPendingDialog open={orderPending} title={orderPendingTitle} />
       <a
         href={WHATSAPP_URL}
         target="_blank"

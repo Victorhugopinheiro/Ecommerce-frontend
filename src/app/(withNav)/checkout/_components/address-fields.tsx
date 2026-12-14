@@ -25,11 +25,16 @@ export function AddressFields({
     return (
         <Card className="ring-0">
             <CardHeader>
-                <CardTitle className="text-lg font-bold flex items-center gap-2"> <Truck size={20} className="" /> Entrega </CardTitle>
+                <div className="ml-auto w-11/12">
+                    <CardTitle className="flex items-center gap-2 text-lg font-bold">
+                        <Truck size={20} aria-hidden />
+                        Entrega
+                    </CardTitle>
+                </div>
             </CardHeader>
             <CardContent>
-                <FieldGroup className="w-11/12">
-                    <FieldGroup className="sm:flex-row sm:items-start">
+                <FieldGroup className="ml-auto w-11/12 gap-2">
+                    <FieldGroup className="gap-2! sm:flex-row sm:items-start">
                         <CheckoutTextField
                             control={control}
                             name="zipCode"
@@ -47,7 +52,7 @@ export function AddressFields({
                             <p className="flex min-h-13 items-center text-sm text-foreground">{cityState}</p>
                         ) : null}
                     </FieldGroup>
-                    <FieldGroup className="grid grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(8.5rem,1fr)]">
+                    <FieldGroup className="grid grid-cols-1 gap-2! sm:grid-cols-[minmax(0,2fr)_minmax(8.5rem,1fr)]">
                         <CheckoutTextField
                             control={control}
                             name="street"
@@ -62,7 +67,7 @@ export function AddressFields({
                             label="Número*"
                         />
                     </FieldGroup>
-                    <FieldGroup className="grid grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(8.5rem,1fr)]">
+                    <FieldGroup className="grid grid-cols-1 gap-2! sm:grid-cols-[minmax(0,2fr)_minmax(8.5rem,1fr)]">
                         <CheckoutTextField
                             control={control}
                             name="neighborhood"

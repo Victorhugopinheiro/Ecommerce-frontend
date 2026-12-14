@@ -29,6 +29,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { formatCartPrice } from "@/components/cart/cart-display";
 import {
   EloFlatRoundedIcon,
@@ -54,6 +55,7 @@ type PaymentFieldsProps = {
   onInstallmentChange: (count: number) => void;
   cashLabel: string;
   finishDisabled: boolean;
+  submitting: boolean;
 };
 
 const paymentOptions = [
@@ -73,6 +75,7 @@ export function PaymentFields({
   onInstallmentChange,
   cashLabel,
   finishDisabled,
+  submitting,
 }: PaymentFieldsProps) {
   const [saveForLater, setSaveForLater] = useState(true);
 
@@ -80,20 +83,22 @@ export function PaymentFields({
     <div className="flex flex-col gap-4">
       <Card className="ring-0">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CreditCardIcon className="size-4" aria-hidden />
-            Pagamento
-          </CardTitle>
-          <CardDescription>
-            Todos os pagamentos são seguros e criptografados.
-          </CardDescription>
+          <div className="ml-auto flex w-11/12 flex-col gap-1">
+            <CardTitle className="flex items-center gap-2">
+              <CreditCardIcon className="size-4" aria-hidden />
+              Pagamento
+            </CardTitle>
+            <CardDescription>
+              Todos os pagamentos são seguros e criptografados.
+            </CardDescription>
+          </div>
         </CardHeader>
         <CardContent>
           <Controller
             name="paymentMethod"
             control={control}
             render={({ field }) => (
-              <FieldSet>
+              <FieldSet className="ml-auto w-11/12">
                 <FieldLegend className="sr-only">
                   Forma de pagamento
                 </FieldLegend>
@@ -145,6 +150,7 @@ export function PaymentFields({
                                 installmentsError={installmentsError}
                                 onInstallmentChange={onInstallmentChange}
                                 finishDisabled={finishDisabled}
+                                submitting={submitting}
                                 saveForLater={saveForLater}
                                 onSaveForLaterChange={setSaveForLater}
                               />
@@ -153,6 +159,7 @@ export function PaymentFields({
                                 method={option.value}
                                 cashLabel={cashLabel}
                                 finishDisabled={finishDisabled}
+                                submitting={submitting}
                               />
                             )}
                           </div>
@@ -182,6 +189,7 @@ function CardPaymentBody({
   installmentsError,
   onInstallmentChange,
   finishDisabled,
+  submitting,
   saveForLater,
   onSaveForLaterChange,
 }: {
@@ -193,6 +201,7 @@ function CardPaymentBody({
   installmentsError?: string;
   onInstallmentChange: (count: number) => void;
   finishDisabled: boolean;
+  submitting: boolean;
   saveForLater: boolean;
   onSaveForLaterChange: (checked: boolean) => void;
 }) {
@@ -256,7 +265,7 @@ function CardPaymentBody({
         error={installmentsError}
         onChange={onInstallmentChange}
       />
-      <FinishPurchaseButton disabled={finishDisabled} />
+      <FinishPurchaseButton disabled={finishDisabled} submitting={submitting} />
       <label className="flex items-start gap-2 text-sm text-neutral-700">
         <input
           type="checkbox"
@@ -329,10 +338,12 @@ function OfflinePaymentBody({
   method,
   cashLabel,
   finishDisabled,
+  submitting,
 }: {
   method: "PIX" | "BOLETO";
   cashLabel: string;
   finishDisabled: boolean;
+  submitting: boolean;
 }) {
   const intro =
     method === "PIX"
@@ -365,21 +376,32 @@ function OfflinePaymentBody({
           </ul>
         </div>
       </div>
-      <FinishPurchaseButton disabled={finishDisabled} />
+      <FinishPurchaseButton disabled={finishDisabled} submitting={submitting} />
     </div>
   );
 }
 
-function FinishPurchaseButton({ disabled }: { disabled: boolean }) {
+function FinishPurchaseButton({
+  disabled,
+  submitting,
+}: {
+  disabled: boolean;
+  submitting: boolean;
+}) {
   return (
     <Button
       type="submit"
       size="lg"
       disabled={disabled}
+      aria-busy={submitting || undefined}
       className="h-12 w-full rounded-md bg-blue-600 text-base font-semibold text-white hover:bg-blue-700"
     >
-      <LockIcon />
-      Finalizar compra
+      {submitting ? (
+        <Spinner data-icon="inline-start" />
+      ) : (
+        <LockIcon data-icon="inline-start" />
+      )}
+      {submitting ? "Processando..." : "Finalizar compra"}
     </Button>
   );
 }
