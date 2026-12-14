@@ -30,6 +30,14 @@ export type CheckoutDraft = {
     };
 };
 
+export type CardCheckoutDraft = CheckoutDraft & {
+    cardNumber: string;
+    cardName: string;
+    cardExpiry: string;
+    cardCvv: string;
+    installmentCount: number;
+};
+
 export function digitsOnly(value: string) {
     return value.replace(/\D/g, "");
 }
@@ -232,6 +240,22 @@ export function toCheckoutDraft(
             zipCode,
             country: "Brasil",
         },
+    };
+}
+
+export function toCardCheckoutDraft(
+    values: CheckoutFormValues,
+    items: CheckoutItem[],
+    zipCode: string,
+    installmentCount: number,
+): CardCheckoutDraft {
+    return {
+        ...toCheckoutDraft(values, items, zipCode),
+        cardNumber: digitsOnly(values.cardNumber),
+        cardName: values.cardName.trim(),
+        cardExpiry: values.cardExpiry.trim(),
+        cardCvv: digitsOnly(values.cardCvv),
+        installmentCount,
     };
 }
 
