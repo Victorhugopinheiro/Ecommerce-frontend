@@ -47,9 +47,9 @@ export function selectedCardInstallment(options: CardInstallment[], selectedCoun
     const current = selectedCount == null ? undefined : options.find((option) => option.count === selectedCount);
     if (current) return current;
 
-    return options.reduce<CardInstallment | undefined>((highest, option) => {
-        if (!highest || option.count > highest.count) return option;
-        return highest;
+    return options.reduce<CardInstallment | undefined>((lowest, option) => {
+        if (!lowest || option.count < lowest.count) return option;
+        return lowest;
     }, undefined);
 }
 
