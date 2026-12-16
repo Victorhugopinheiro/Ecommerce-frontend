@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { Controller, useForm, type Control, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -32,6 +33,7 @@ const loginDefaults: LoginFormValues = {
 };
 
 export function LoginDialog() {
+    const router = useRouter();
     const queryClient = useQueryClient();
     const { loginOpen, setLoginOpen, refreshSession } = useAuth();
     const openRef = useRef(loginOpen);
@@ -132,6 +134,10 @@ export function LoginDialog() {
                                 type="button"
                                 variant="link"
                                 className="h-auto px-0 underline"
+                                onClick={() => {
+                                    setLoginOpen(false);
+                                    router.push("/cadastro");
+                                }}
                             >
                                 Clique para cadastrar
                             </Button>
