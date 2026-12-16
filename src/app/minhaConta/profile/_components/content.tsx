@@ -4,6 +4,7 @@ import { AccountAccess } from "@/app/minhaConta/_components/account-access";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/context/authContext";
 import { AddressSection } from "./address-section";
+import { LogoutSection } from "./logout-section";
 
 export function ProfileContent() {
     return (
@@ -49,6 +50,7 @@ function ProfileDetails() {
                 </Card>
             </section>
             <AddressSection addresses={person.addresses} />
+            <LogoutSection />
         </div>
     );
 }
