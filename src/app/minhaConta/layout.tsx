@@ -12,7 +12,7 @@ export default function MinhaContaLayout({ children }: { children: React.ReactNo
                     <SiteNavbar />
                 </Suspense>
 
-                <div className="container mx-auto flex">
+                <div className="container mx-auto flex items-start">
                     <SideBar />
                     {children}
                 </div>
