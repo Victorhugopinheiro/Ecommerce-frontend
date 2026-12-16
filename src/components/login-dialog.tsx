@@ -146,6 +146,10 @@ export function LoginDialog() {
                             type="button"
                             variant="link"
                             className="h-auto px-0 underline"
+                            onClick={() => {
+                                setLoginOpen(false);
+                                router.push("/esqueci-senha");
+                            }}
                         >
                             Esqueci minha senha
                         </Button>
