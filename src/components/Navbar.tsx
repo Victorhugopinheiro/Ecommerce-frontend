@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import cavernaNerds from '../../public/LogoGta.jpg'
+import cavernaNerds from '../../public/newLogo.png'
 import dropdownIcon from '../../public/dropdown_icon.png'
 import { useContext, useState } from 'react'
 import { ShopContext } from '../context/ShopContext'
@@ -43,13 +43,13 @@ const Navbar = () => {
     }
 
     return (
-        <div className='relative bg-black   w-full'>
-            <div className='md:relative  max-h-96 w-full  '>
+        <div className='relative w-full border-b-2 border-gold bg-white'>
+            <div className='md:relative  max-h-36 w-full  '>
                 <SecondNavbar />
                 <div className='flex flex-col'>
 
-                    <div className='flex justify-evenly items-center py-5 px-4 font-medium'>
-                        <Link href={'/'}><Image className='w-36' src={cavernaNerds} alt='' /></Link>
+                    <div className='flex justify-evenly  max-h-36  items-center py-5 px-4 font-medium'>
+                        <Link href={'/'}><Image className='w-56' src={cavernaNerds} alt='' /></Link>
 
                         <Search />
 
@@ -70,11 +70,11 @@ const Navbar = () => {
                                 className="relative"
                                 aria-label="Abrir carrinho"
                             >
-                                <Handbag color="white" size={25} />
-                                <p className='absolute -right-1.25 bottom-1.25 w-4 text-center leading-4 bg-blue-200 text-black rounded-full aspect-square text-[12px]'>0</p>
+                                <Handbag className="text-header" size={25} />
+                                <p className='absolute -right-1.25 bottom-1.25 aspect-square w-4 rounded-full bg-gold text-center text-[12px] leading-4 text-navy'>0</p>
                             </button>
 
-                            <Menu color="white" onClick={() => setControlMenu(true)} className='w-5 md:hidden' />
+                            <Menu onClick={() => setControlMenu(true)} className='w-5 text-header md:hidden' />
                         </div>
                         {controlMenu && (
                             <div className={`absolute md:hidden h-full min-h-[calc(100vh)] top-0 z-50 right-0 bottom-0 bg-white overflow-hidden transition-all  ${controlMenu ? 'w-full' : 'w-0'} `}>
@@ -86,11 +86,11 @@ const Navbar = () => {
                                         <p >Voltar</p>
                                     </div>
 
-                                    <Link onClick={() => setControlMenu(false)} href={'/'} className={'py-2 pl-6 border-b hover:text-green-700'}>HOME</Link>
-                                    <Link onClick={() => setControlMenu(false)} href={'/collection'} className={'py-2 pl-6 border-b hover:text-green-700'}>COLEÇÃO</Link>
+                                    <Link onClick={() => setControlMenu(false)} href={'/'} className={'py-2 pl-6 border-b hover:text-header'}>HOME</Link>
+                                    <Link onClick={() => setControlMenu(false)} href={'/collection'} className={'py-2 pl-6 border-b hover:text-header'}>COLEÇÃO</Link>
 
-                                    <Link onClick={() => setControlMenu(false)} href={'/about'} className={'py-2 pl-6 border-b hover:text-green-700'}>SOBRE</Link>
-                                    <Link onClick={() => setControlMenu(false)} href={'/contact'} className={'py-2 pl-6 border-b hover:text-green-700'}>CONTATO</Link>
+                                    <Link onClick={() => setControlMenu(false)} href={'/about'} className={'py-2 pl-6 border-b hover:text-header'}>SOBRE</Link>
+                                    <Link onClick={() => setControlMenu(false)} href={'/contact'} className={'py-2 pl-6 border-b hover:text-header'}>CONTATO</Link>
 
                                 </div>
 
@@ -102,10 +102,10 @@ const Navbar = () => {
                     </div>
 
                     <div className='flex justify-center p-4'>
-                        <ul className='hidden md:flex gap-8 text-sm text-white'>
+                        <ul className='hidden gap-8 text-sm text-header md:flex'>
                             {categoryLinks.map((link) => (
                                 <li key={link.label}>
-                                    <Link href={link.to} className='uppercase hover:text-green-700 hover:underline underline-offset-4'>
+                                    <Link href={link.to} className='uppercase decoration-gold underline-offset-4 hover:text-navy hover:underline'>
                                         {link.label}
                                     </Link>
                                 </li>

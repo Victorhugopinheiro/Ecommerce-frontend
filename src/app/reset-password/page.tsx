@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ResetPasswordPage() {
     return (
         <div className="flex min-h-dvh flex-1 flex-col bg-[#f2f2f2]">
-            <header className="bg-black">
+            <header className="bg-navy">
                 <div className="flex items-center justify-center px-4 py-5">
                     <Link href="/">
                         <Image

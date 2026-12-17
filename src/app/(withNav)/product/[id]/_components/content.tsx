@@ -249,7 +249,7 @@ export function ProductContent({ productId }: ProductContentProps) {
             <div className="flex flex-wrap items-end gap-3">
               <p className="text-3xl font-bold text-gray-900">{formatPrice(sellingPrice)}</p>
               <p className="text-lg text-gray-400 line-through">{formatPrice(originalPrice)}</p>
-              <span className="rounded-lg bg-black px-3 py-2 text-sm font-semibold text-white">
+              <span className="rounded-lg bg-header px-3 py-2 text-sm font-semibold text-white">
                 {discountPercent}% OFF
               </span>
             </div>
@@ -259,7 +259,7 @@ export function ProductContent({ productId }: ProductContentProps) {
             {product.models && (
               <div className="flex flex-wrap gap-1">
                 {product.models?.map((model, index) => (
-                  <Button onClick={() => handleSelectedModel(model)} key={index} variant="outline" className={`flex  text-sm font-medium uppercase tracking-wide w-fit border rounded-md border-b-gray-100  p-2 ${activeModel?.name === model.name ? "border-black bg-black text-white" : "border-gray-300 bg-white text-gray-900 hover:border-gray-500"}`}>
+                  <Button onClick={() => handleSelectedModel(model)} key={index} variant="outline" className={`flex  text-sm font-medium uppercase tracking-wide w-fit border rounded-md border-b-gray-100  p-2 ${activeModel?.name === model.name ? "border-header bg-header text-white" : "border-gray-300 bg-white text-gray-900 hover:border-gray-500"}`}>
                     <p className={` flex  text-sm font-medium uppercase tracking-wide w-fit    p-2 ${activeModel?.name === model.name ? "text-white" : "text-gray-900"}`}> {model.name}</p>
                   </Button>
                 ))}
@@ -278,7 +278,7 @@ export function ProductContent({ productId }: ProductContentProps) {
                       onClick={() => setSizeSelected(size)}
                       key={index}
                       className={`min-w-28 rounded-2xl border px-6 py-3 text-base transition-colors ${sizeSelected === size
-                        ? "border-black bg-black text-white"
+                        ? "border-header bg-header text-white"
                         : "border-gray-300 bg-white text-gray-900 hover:border-gray-500"
                         }`}
                     >
@@ -315,7 +315,7 @@ export function ProductContent({ productId }: ProductContentProps) {
 
                 <button
                   onClick={handleAddToCart}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-black px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-green-700"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gold px-6 py-4 text-base font-semibold text-navy transition-colors hover:bg-gold-bright"
                 >
                   <ShoppingCart className="size-5" />
                   Adicionar ao carrinho
@@ -325,7 +325,7 @@ export function ProductContent({ productId }: ProductContentProps) {
 
             <div className="grid gap-3 ">
               <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-4">
-                <Truck className="size-5 shrink-0 text-green-700" />
+                <Truck className="size-5 shrink-0 text-header" />
                 <p className="text-sm font-semibold text-gray-900">
                   FRETE GRÁTIS <span className="font-normal text-gray-600">a partir de R$ 199</span>
                 </p>

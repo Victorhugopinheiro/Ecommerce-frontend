@@ -33,10 +33,10 @@ export function HomeShowcases() {
             ) : null}
             {data.gtaVi.length > 0 ? <GtaSpotlight products={data.gtaVi} /> : null}
             {hasFranchiseStrip ? (
-                <div className="container mx-auto">
+                <>
                     <FranchiseStrip title="Marvel" products={data.marvel} />
                     <FranchiseStrip title="DC" products={data.dc} />
-                </div>
+                </>
             ) : null}
         </>
     );

@@ -16,7 +16,7 @@ function SearchMobile() {
             <div
               className="bg-white  shadow-lg    flex justify-between
                               gap-4 border border-gray-300 w-full rounded px-4  focus:outline-none focus:ring-2 
-                             focus:ring-green-700"
+                             focus:ring-header"
             >
               <input
                 value={search}

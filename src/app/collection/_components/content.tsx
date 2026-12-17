@@ -78,7 +78,7 @@ export function CollectionContent({ category }: CollectionContentProps) {
   return (
     <section className="container mx-auto px-4 py-8">
       <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-sm text-gray-500">
-        <Link href="/" className="hover:text-green-900">
+        <Link href="/" className="hover:text-header">
           Página inicial
         </Link>
         <ChevronRight className="size-3.5" aria-hidden="true" />
