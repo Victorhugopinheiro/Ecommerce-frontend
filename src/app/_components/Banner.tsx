@@ -10,14 +10,17 @@ import {
     CarouselPrevious,
     type CarouselApi,
 } from "@/components/ui/carousel"
-import gtaBanner from "../../../public/bannerGta.jpg";
-import gtaBanner2 from "../../../public/ChooseYourSidee.jpg";
+import bannerMain from "../../../public/newBannerImage.jpg";
+import chooseYourSideBanner from "../../../public/bannerChooseYourSideDesktop.jpg";
+import chooseYourSideMobileBanner from "../../../public/bannerChooseYourSideMobile.jpg";
+import mainMobileBanner from "../../../public/mainMobileBanner.jpg";
+import Image from "next/image";
 
 // Add more full-size banner images here to get more slides
 const slides = [
-    { src: gtaBanner.src, mobileSrc: "/ImageMainMobile.jpg", alt: "Recem chegados" },
-    { src: gtaBanner2.src, mobileSrc: "/ImageMainMobile.jpg", alt: "Recem chegados" },
-    { src: "/mainBanner.jfif", mobileSrc: "/ImageMainMobile.jpg", alt: "Recem chegados" },
+    
+    { src: chooseYourSideBanner.src, mobileSrc: chooseYourSideMobileBanner.src, alt: "Recem chegados" },
+    { src: bannerMain.src, mobileSrc: mainMobileBanner.src, alt: "Recem chegados" },
 ]
 
 function HeroBanner() {
@@ -44,18 +47,24 @@ function HeroBanner() {
             plugins={slides.length > 1 ? [autoplay.current] : []}
             className="relative"
         >
-            <CarouselContent className="mt-10 ml-0">
+            <CarouselContent className="ml-0">
                 {slides.map((slide, index) => (
                     <CarouselItem key={index} className="pl-0">
-                        <img
-                            className="hidden h-auto w-full select-none md:block"
-                            src={slide.src}
-                            alt={slide.alt}
-                            draggable={false}
-                        />
+                        <div className="relative hidden aspect-1920/640 w-full md:block">
+                            <Image
+                                width={1920}
+                                height={640}
+                                className="absolute inset-0 h-full w-full select-none object-cover object-center"
+                                src={slide.src}
+                                alt={slide.alt}
+                                draggable={false}
+                            />
+                        </div>
 
-                        <img
-                            className="block md:hidden w-full h-auto select-none"
+                        <Image
+                            width={1180}
+                            height={1350}
+                            className="block h-auto w-full select-none md:hidden"
                             src={slide.mobileSrc}
                             alt={slide.alt}
                             draggable={false}
