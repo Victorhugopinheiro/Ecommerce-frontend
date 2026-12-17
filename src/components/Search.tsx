@@ -15,7 +15,7 @@ function Search() {
             <div
               className="bg-white  shadow-lg    flex justify-between items-center
                               gap-4 border border-gray-300 w-full rounded px-4  focus:outline-none focus:ring-2 
-                             focus:ring-green-700"
+                             focus:ring-header"
             >
               <input
                 value={search}
@@ -25,8 +25,7 @@ function Search() {
                 className="w-full p-2 outline-none"
               />
               <SearchIcon
-                className="cursor-pointer "
-                color="#15803d"
+                className="cursor-pointer text-header"
                 size={25}
               />
             </div>

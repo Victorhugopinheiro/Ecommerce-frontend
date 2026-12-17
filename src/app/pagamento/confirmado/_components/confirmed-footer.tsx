@@ -6,7 +6,7 @@ export function ConfirmedFooter() {
     <footer className="mt-8 flex flex-col items-center gap-8 pb-8">
       <Link
         href="/minhaConta/orders"
-        className="flex h-12 w-full items-center justify-center rounded-md bg-black text-sm font-semibold tracking-wide text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        className="flex h-12 w-full items-center justify-center rounded-md bg-header text-sm font-semibold tracking-wide text-white hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-header"
       >
         ACOMPANHAR PEDIDO
       </Link>

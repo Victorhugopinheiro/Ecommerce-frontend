@@ -44,7 +44,7 @@ export default function Categories() {
         <section className="container mx-auto py-8 px-4">
             <div className="flex items-center justify-between mb-8">
                 <h2 className="text-xl font-semibold text-slate-500">Categorias</h2>
-                <Link href="/collection" className="text-sm text-green-900 hover:underline">
+                <Link href="/collection" className="text-sm text-header hover:underline">
                     Ver Todos
                 </Link>
             </div>
@@ -65,7 +65,7 @@ export default function Categories() {
                                 className="absolute   w-full inset-0 m-auto max-w-[85%] max-h-[110%] object-contain transition-transform duration-300 group-hover:scale-110"
                             />
                         </div>
-                        <span className="text-sm text-gray-500 group-hover:text-green-900 transition-colors flex flex-col items-center">
+                        <span className="flex flex-col items-center text-sm text-gray-500 transition-colors group-hover:text-header">
                             {category.name}
                             <ArrowRight className="w-4 h-4 hidden group-hover:block" />
                         </span>

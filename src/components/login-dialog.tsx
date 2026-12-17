@@ -216,10 +216,10 @@ export function LoginIconButton() {
         <button
             type="button"
             aria-label="Entrar"
-            className="cursor-pointer text-white"
+            className="cursor-pointer text-header"
             onClick={openLogin}
         >
-            <User color="white" size={25} />
+            <User size={25} />
         </button>
     );
 }

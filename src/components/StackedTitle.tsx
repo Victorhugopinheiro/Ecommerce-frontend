@@ -3,7 +3,7 @@ import { cn } from "cn";
 interface StackedTitleProps {
   /** Top line, solid white. */
   title: string;
-  /** Bottom line, solid highlight pink, locked tight under the title. */
+  /** Bottom line, gold, locked tight under the title. */
   highlight: string;
   /** Drops the display chip and centers the two lines on each other. */
   bare?: boolean;

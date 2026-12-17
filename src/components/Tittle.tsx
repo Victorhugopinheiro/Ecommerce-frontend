@@ -11,7 +11,7 @@ function Tittle({ title1, title2 }: TitleProps) {
             {title1 ? <p className="text-xl md:text-2xl text-gray-600">{title1}</p> : null}
             {title2 ? <p className=" text-2xl text-black md:text-3xl font-medium">{title2}</p> : null}
 
-            <div className="h-px bg-black w-2 font-medium md:w-10" />
+            <div className="h-px w-2 bg-gold font-medium md:w-10" />
         </div>
     )
 }
