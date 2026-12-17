@@ -8,12 +8,13 @@ import img5 from "../../../public/p_img5.png";
 import img6 from "../../../public/p_img6.png";
 import img7 from "../../../public/p_img7.png";
 import img8 from "../../../public/p_img8.png";
-import gtaCamiseta from "../../../public/gtaImageShirt.jpg";
-import gtaLuminaria from "../../../public/luminariaImagemGta.jpg";
-import gtaActionFigures from "../../../public/imagemActionFigure.jpg";
-import gtaCaneca from "../../../public/imageCanecaGta.jpg";
-import gtaCapinha from "../../../public/imagemCapinhaGta.jpg";
-import gtaChaveiro from "../../../public/imagemChaveiroGta.jpg";
+import category01 from "../../../public/category01.jpg";
+import category02 from "../../../public/category02.jpg";
+import category03 from "../../../public/category03.jpg";
+import category04 from "../../../public/category04.jpg";
+import category05 from "../../../public/category05.jpg";
+import category06 from "../../../public/category06.jpg";
+
 
 
 
@@ -29,12 +30,13 @@ const categories = [
 ];
 
 const categories2 = [
-    { name: "Roupas e Acessórios", image: gtaCamiseta },
-    { name: "Luminárias", image: gtaLuminaria },
-    { name: "Action Figures", image: gtaActionFigures },
-    { name: "Canecas", image: gtaCaneca },
-    { name: "Capinhas e AirPods", image: gtaCapinha },
-    { name: "Chaveiro", image: gtaChaveiro },
+    { name: "Roupas e Acessórios", image: category01 },
+    { name: "Luminárias", image: category02 },
+    { name: "Pelúcia", image: category03 },
+    { name: "Chaveiro", image: category04 },
+    { name: "Action Figures", image: category05 },
+    { name: "Canecas", image: category06 },
+   
 ];
 
 
@@ -67,7 +69,7 @@ export default function Categories() {
                         </div>
                         <span className="flex flex-col items-center text-sm text-gray-500 transition-colors group-hover:text-header">
                             {category.name}
-                            <ArrowRight className="w-4 h-4 hidden group-hover:block" />
+                            <ArrowRight className="w-4 h-4 hidden " />
                         </span>
                     </Link>
                 ))}

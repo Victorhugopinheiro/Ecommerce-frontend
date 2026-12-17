@@ -34,7 +34,7 @@ export function HomeShowcases() {
             {data.gtaVi.length > 0 ? <GtaSpotlight products={data.gtaVi} /> : null}
             {hasFranchiseStrip ? (
                 <>
-                    <FranchiseStrip title="Marvel" products={data.marvel} />
+                    <FranchiseStrip title="Universo Marvel & DC: Produtos para fãs de verdade!" products={data.marvel} />
                     <FranchiseStrip title="DC" products={data.dc} />
                 </>
             ) : null}
