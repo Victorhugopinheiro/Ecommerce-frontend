@@ -43,12 +43,12 @@ const Navbar = () => {
     }
 
     return (
-        <div className='relative w-full border-b-2 border-gold bg-white'>
-            <div className='md:relative  max-h-36 w-full  '>
+        <div className='relative w-full border-b-2  border-gold  z-50 '>
+            <div className='md:relative w-full '>
                 <SecondNavbar />
-                <div className='flex flex-col'>
+                <div className='flex flex-col justify-center  '>
 
-                    <div className='flex justify-evenly  max-h-36  items-center py-5 px-4 font-medium'>
+                    <div className='flex  justify-evenly h-full items-center py-5  max-h-26 px-4 font-medium'>
                         <Link href={'/'}><Image className='w-56' src={cavernaNerds} alt='' /></Link>
 
                         <Search />
@@ -101,7 +101,7 @@ const Navbar = () => {
 
                     </div>
 
-                    <div className='flex justify-center p-4'>
+                    <div className='flex  justify-center   p-1 z-50'>
                         <ul className='hidden gap-8 text-sm text-header md:flex'>
                             {categoryLinks.map((link) => (
                                 <li key={link.label}>

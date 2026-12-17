@@ -219,7 +219,7 @@ export function LoginIconButton() {
             className="cursor-pointer text-header"
             onClick={openLogin}
         >
-            <User size={25} />
+            <User color="black" size={25} />
         </button>
     );
 }

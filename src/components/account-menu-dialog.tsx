@@ -45,9 +45,9 @@ export function AccountMenuDialog({ name, email }: AccountMenuDialogProps) {
             <Dialog open={open} onOpenChange={setOpen}>
                 <DialogTrigger
                     aria-label="Abrir conta"
-                    className="cursor-pointer text-white [anchor-name:--account-menu]"
+                    className="cursor-pointer text-black [anchor-name:--account-menu]"
                 >
-                    <User color="white" size={25} />
+                    <User color="black" size={25} />
                 </DialogTrigger>
                 <DialogContent
                     container={anchorRef}
