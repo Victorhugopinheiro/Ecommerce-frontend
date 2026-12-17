@@ -84,7 +84,7 @@ function Footer() {
     }
 
     return (
-        <footer className='relative mt-20 overflow-hidden border-t-2 border-gold bg-navy text-white'>
+        <footer className='relative mt-20 overflow-hidden border-t-2 border-gold bg-black text-white'>
             <div className='pointer-events-none absolute inset-y-0 right-0 hidden w-[34rem] opacity-10 lg:block'>
                 <Image
                     src={assets.logo}
@@ -94,8 +94,8 @@ function Footer() {
                 />
             </div>
 
-            <div className='relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-[5vh] md:px-[2vh] lg:px-[8vh] lg:py-14'>
-                <h2 className='text-center text-3xl font-semibold uppercase tracking-tight text-white sm:text-4xl lg:text-[3.2rem]'>
+            <div className='relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-[5vh] md:px-[2vh]  lg:px-[8vh] lg:py-14'>
+                <h2 className='text-center text-3xl font-semibold uppercase tracking-tight text-gold sm:text-4xl lg:text-[3.2rem]'>
                     A MARCA MAIS PRESENTE NAS PISTAS
                 </h2>
 
@@ -171,7 +171,7 @@ function Footer() {
 
                     <div className='hidden lg:grid lg:grid-cols-[240px_1px_minmax(0,1fr)] lg:gap-10'>
                         <div className='flex flex-col items-start gap-10 pt-4'>
-                            <Image className='w-36' src={assets.logo} alt='Alpha' />
+                           <h2 className='text-2xl font-semibold tracking-tight text-gold'>CAVERNA DO NERD</h2>
 
                             <div className='flex items-center gap-3'>
                                 <button
@@ -225,16 +225,7 @@ function Footer() {
                     </div>
                 </div>
 
-                <div className='mt-10 border-t border-white/10 pt-5'>
-                    <div className='flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between'>
-                        <div className='max-w-2xl text-center text-xs leading-relaxed text-white/55 lg:text-left sm:text-sm'>
-                            <p>© 2026 XXXXX. CNPJ: 000000.0000/0000-00</p>
-                            <p>Rua da Amora, 250 - SP - SP | CEP: 00000-000</p>
-                        </div>
-
-
-                    </div>
-                </div>
+               
             </div>
         </footer>
     )
