@@ -44,11 +44,11 @@ function HeroBanner() {
             plugins={slides.length > 1 ? [autoplay.current] : []}
             className="relative"
         >
-            <CarouselContent className="mt-10 ">
+            <CarouselContent className="mt-10 ml-0">
                 {slides.map((slide, index) => (
                     <CarouselItem key={index} className="pl-0">
                         <img
-                            className="hidden md:block w-full max-w-[1400px] h-auto mx-auto rounded-md select-none"
+                            className="hidden h-auto w-full select-none md:block"
                             src={slide.src}
                             alt={slide.alt}
                             draggable={false}
@@ -66,8 +66,8 @@ function HeroBanner() {
 
             {slides.length > 1 && (
                 <>
-                    <CarouselPrevious className="left-4 hidden sm:inline-flex hover:border-green-700 hover:text-green-700" />
-                    <CarouselNext className="right-4 hidden sm:inline-flex hover:border-green-700 hover:text-green-700" />
+                    <CarouselPrevious className="left-4 hidden hover:border-header hover:text-header sm:inline-flex" />
+                    <CarouselNext className="right-4 hidden hover:border-header hover:text-header sm:inline-flex" />
 
                     <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
                         {slides.map((_, index) => (
@@ -76,7 +76,7 @@ function HeroBanner() {
                                 type="button"
                                 aria-label={`Ir para o slide ${index + 1}`}
                                 onClick={() => api?.scrollTo(index)}
-                                className={`h-1.5 rounded-full transition-all ${index === current ? "w-6 bg-green-700" : "w-3 bg-white/50"}`}
+                                className={`h-1.5 rounded-full transition-all ${index === current ? "w-6 bg-gold" : "w-3 bg-white/50"}`}
                             />
                         ))}
                     </div>

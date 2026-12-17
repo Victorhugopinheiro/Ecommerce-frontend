@@ -6,8 +6,8 @@ import GarantedServices from "../_components/GrantedServices";
 export default function Home() {
   return (
     <>
+      <HeroBanner />
       <div className="container mx-auto">
-        <HeroBanner />
         <Categories />
       </div>
       <HomeShowcases />
