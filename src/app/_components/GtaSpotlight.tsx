@@ -6,6 +6,7 @@ import { useContext } from "react";
 import ImgModel from "../../components/imgModel";
 import { ShopContext } from "@/context/ShopContext";
 import type { ShowcaseItem } from "@/hooks/gettingHomeShowcase";
+import { ProductScroll } from "./ProductScroll";
 
 const models = [
   {
@@ -61,7 +62,7 @@ export default function GtaSpotlight({ products }: { products: ShowcaseItem[] })
           ))}
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 mt-10">
+        <ProductScroll>
           {products.map((product) => (
             <ImgModel
               key={product._id}
@@ -72,7 +73,7 @@ export default function GtaSpotlight({ products }: { products: ShowcaseItem[] })
               id={product._id}
             />
           ))}
-        </div>
+        </ProductScroll>
       </div>
     </section>
   );
