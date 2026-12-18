@@ -324,12 +324,7 @@ export function ProductContent({ productId }: ProductContentProps) {
             </div>
 
             <div className="grid gap-3 ">
-              <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-4">
-                <Truck className="size-5 shrink-0 text-header" />
-                <p className="text-sm font-semibold text-gray-900">
-                  FRETE GRÁTIS <span className="font-normal text-gray-600">a partir de R$ 199</span>
-                </p>
-              </div>
+             
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-4">
@@ -370,10 +365,7 @@ export function ProductContent({ productId }: ProductContentProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
-              <Image className="size-5" src={quality_icon.src} alt="" width={20} height={20} />
-              <p>Produto 100% original com acabamento de qualidade.</p>
-            </div>
+            
           </div>
 
           <div className="order-3 w-full min-w-0 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6 lg:col-start-1 lg:row-start-2">
