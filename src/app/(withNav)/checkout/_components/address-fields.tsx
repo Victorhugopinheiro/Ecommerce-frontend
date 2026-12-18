@@ -24,16 +24,16 @@ export function AddressFields({
 }: AddressFieldsProps) {
     return (
         <Card className="ring-0">
-            <CardHeader>
-                <div className="ml-auto w-11/12">
+            <CardHeader className="max-lg:px-0!">
+                <div className="w-full lg:ml-auto lg:w-11/12">
                     <CardTitle className="flex items-center gap-2 text-lg font-bold">
                         <Truck size={20} aria-hidden />
                         Entrega
                     </CardTitle>
                 </div>
             </CardHeader>
-            <CardContent>
-                <FieldGroup className="ml-auto w-11/12 gap-2">
+            <CardContent className="max-lg:px-0!">
+                <FieldGroup className="w-full gap-2 lg:ml-auto lg:w-11/12">
                     <FieldGroup className="gap-2! sm:flex-row sm:items-start">
                         <CheckoutTextField
                             control={control}

@@ -51,13 +51,13 @@ export function ShippingOptions({
 
     return (
         <Card className="ring-0">
-            <CardHeader>
-                <div className="ml-auto w-11/12">
+            <CardHeader className="max-lg:px-0!">
+                <div className="w-full lg:ml-auto lg:w-11/12">
                     <CardTitle>Método de envio</CardTitle>
                 </div>
             </CardHeader>
-            <CardContent>
-                <FieldSet className="ml-auto w-11/12">
+            <CardContent className="max-lg:px-0!">
+                <FieldSet className="w-full lg:ml-auto lg:w-11/12">
                     <FieldLegend variant="label">Escolha o seu método de entrega abaixo</FieldLegend>
                     {message ? <FieldDescription className="bg-slate-100 py-4 px-2 rounded-lg">{message}</FieldDescription> : null}
                     {options.length > 0 ? (
