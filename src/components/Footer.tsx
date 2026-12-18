@@ -84,7 +84,7 @@ function Footer() {
     }
 
     return (
-        <footer className='relative mt-20 overflow-hidden border-t-2 border-gold bg-black text-white'>
+        <footer className='relative  overflow-hidden border-t-2 border-gold bg-black text-white'>
             <div className='pointer-events-none absolute inset-y-0 right-0 hidden w-[34rem] opacity-10 lg:block'>
                 <Image
                     src={assets.logo}

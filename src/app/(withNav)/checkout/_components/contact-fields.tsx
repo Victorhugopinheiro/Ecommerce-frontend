@@ -14,16 +14,16 @@ type ContactFieldsProps = {
 export function ContactFields({ control }: ContactFieldsProps) {
     return (
         <Card className="ring-0">
-            <CardHeader>
-                <div className="ml-auto w-11/12">
+            <CardHeader className="max-lg:px-0!">
+                <div className="w-full lg:ml-auto lg:w-11/12">
                     <CardTitle className="flex items-center gap-2 font-bold">
                         <User size={20} aria-hidden />
                         Contato
                     </CardTitle>
                 </div>
             </CardHeader>
-            <CardContent>
-                <FieldGroup className="ml-auto w-11/12 gap-2">
+            <CardContent className="max-lg:px-0!">
+                <FieldGroup className="w-full gap-2 lg:ml-auto lg:w-11/12">
                     <CheckoutTextField
                         control={control}
                         name="email"

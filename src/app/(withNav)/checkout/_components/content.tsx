@@ -335,6 +335,7 @@ export function CheckoutContent() {
           />
           <div className="overflow-hidden rounded-lg bg-neutral-100 lg:hidden">
             <CheckoutSummary {...summaryProps} />
+           
           </div>
 
           <PaymentFields

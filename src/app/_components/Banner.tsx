@@ -15,12 +15,13 @@ import chooseYourSideBanner from "../../../public/bannerChooseYourSideDesktop.jp
 import chooseYourSideMobileBanner from "../../../public/bannerChooseYourSideMobile.jpg";
 import mainMobileBanner from "../../../public/mainMobileBanner.jpg";
 import Image from "next/image";
+import Link from "next/link";
 
 // Add more full-size banner images here to get more slides
 const slides = [
-    
-    { src: chooseYourSideBanner.src, mobileSrc: chooseYourSideMobileBanner.src, alt: "Recem chegados" },
     { src: bannerMain.src, mobileSrc: mainMobileBanner.src, alt: "Recem chegados" },
+    
+    
 ]
 
 function HeroBanner() {
@@ -51,14 +52,16 @@ function HeroBanner() {
                 {slides.map((slide, index) => (
                     <CarouselItem key={index} className="pl-0">
                         <div className="relative hidden aspect-1920/640 w-full md:block">
-                            <Image
-                                width={1920}
-                                height={640}
-                                className="absolute inset-0 h-full w-full select-none object-cover object-center"
-                                src={slide.src}
-                                alt={slide.alt}
-                                draggable={false}
-                            />
+                                <Link href={index === 0 ? "/collection" : `${`/collection/${"marvel-dc"}`}`}>
+                                    <Image
+                                        width={1920}
+                                        height={640}
+                                        className="absolute inset-0 h-full w-full select-none object-cover object-center"
+                                        src={slide.src}
+                                        alt={slide.alt}
+                                        draggable={false}
+                                    />
+                                </Link>
                         </div>
 
                         <Image

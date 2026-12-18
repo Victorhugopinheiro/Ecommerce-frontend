@@ -82,8 +82,8 @@ export function PaymentFields({
   return (
     <div className="flex flex-col gap-4">
       <Card className="ring-0">
-        <CardHeader>
-          <div className="ml-auto flex w-11/12 flex-col gap-1">
+        <CardHeader className="max-lg:px-0!">
+          <div className="flex w-full flex-col gap-1 lg:ml-auto lg:w-11/12">
             <CardTitle className="flex items-center gap-2">
               <CreditCardIcon className="size-4" aria-hidden />
               Pagamento
@@ -93,12 +93,12 @@ export function PaymentFields({
             </CardDescription>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="max-lg:px-0!">
           <Controller
             name="paymentMethod"
             control={control}
             render={({ field }) => (
-              <FieldSet className="ml-auto w-11/12">
+              <FieldSet className="w-full lg:ml-auto lg:w-11/12">
                 <FieldLegend className="sr-only">
                   Forma de pagamento
                 </FieldLegend>
