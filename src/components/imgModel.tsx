@@ -19,15 +19,15 @@ function ImgModel({ price, title, url, currency, id, oldPrice, installments = 12
     const priceNumber = Number(price);
     const symbol = currency ? `${currency} ` : "R$ ";
     return (
-        <Link href={`/product/${id}`} className="flex flex-col items-center justify-between gap-2 bg-white p-3 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+        <Link href={`/product/${id}`} className="flex h-full w-full min-w-0 flex-col items-center justify-between gap-2 rounded-lg bg-white p-3 shadow-md transition-shadow duration-300 hover:shadow-lg">
             {url ? (
-                <div className="overflow-hidden">
-                    <img className="hover:scale-110 transition ease-in-out" src={url} />
+                <div className="w-full overflow-hidden">
+                    <img className="h-auto w-full transition ease-in-out hover:scale-110" src={url} alt={title} />
                 </div>
             ) : null}
 
-            <div className="flex flex-col items-start w-full">
-                <h2 className="text-sm pb-1 pt-2 ">{title}</h2>
+            <div className="flex w-full flex-col items-start">
+                <h2 className="line-clamp-2 pb-1 pt-2 text-sm">{title}</h2>
                 <div className="flex justify-evenly  items-baseline gap-2">
                     <p className="text-black text-lg font-semibold">{symbol}{format(price)}</p>
                     {oldPrice !== undefined && Number(oldPrice) >= priceNumber && (

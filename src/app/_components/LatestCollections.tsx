@@ -5,6 +5,7 @@ import ImgModel from "../../components/imgModel"
 import Tittle from "../../components/Tittle"
 import { ShopContext } from "../../context/ShopContext"
 import type { ShowcaseItem } from "@/hooks/gettingHomeShowcase"
+import { ProductScroll } from "./ProductScroll"
 
 
 function LastestsCollections({ products }: { products: ShowcaseItem[] }) {
@@ -26,7 +27,7 @@ function LastestsCollections({ products }: { products: ShowcaseItem[] }) {
 
 
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 mt-10">
+            <ProductScroll>
                 {products.map((product) => (
                     <ImgModel
                         key={product._id}
@@ -37,7 +38,7 @@ function LastestsCollections({ products }: { products: ShowcaseItem[] }) {
                         id={product._id}
                     />
                 ))}
-            </div>
+            </ProductScroll>
 
 
 
