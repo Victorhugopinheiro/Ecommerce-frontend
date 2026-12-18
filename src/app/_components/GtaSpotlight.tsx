@@ -10,18 +10,18 @@ import type { ShowcaseItem } from "@/hooks/gettingHomeShowcase";
 const models = [
   {
     icon: <CardSimIcon />,
-    title: "Frete Grátis",
-    description: "A partir de R$99"
+    title: "Produtos Novos",
+    description: "A partir de R$59,90"
   },
   {
     icon: <CardSimIcon />,
-    title: "Frete Grátis",
-    description: "A partir de R$99"
+    title: "Atendimento 24h",
+    description: "Sempre disponível para você"
   },
   {
     icon: <CardSimIcon />,
-    title: "Frete Grátis",
-    description: "A partir de R$99"
+    title: "Até 12x no cartão",
+    description: "Parcelamento Facilitado"
   }
 ]
 
@@ -36,20 +36,20 @@ export default function GtaSpotlight({ products }: { products: ShowcaseItem[] })
     <section className="w-full bg-[#070b16] py-14 [background-image:radial-gradient(ellipse_60%_100%_at_50%_50%,#2a3f66_0%,#070b16_70%)] md:py-16">
       <div className="container mx-auto">
         <div className="container mx-auto flex justify-center border-2 w-fit p-2 my-2">
-          <p className="text-white text-md font-bold">BLACK NOVEMBER</p>
+          <p className="text-white text-md font-bold">BLACK DECEMBER</p>
         </div>
 
         <div className="flex flex-col my-10 items-center justify-center">
           <p className="text-blue-400 text-md font-bold">// Missão Liberada</p>
           <div className="container mx-auto flex justify-center">
-            <StackedTitle bare title="ESPECIAL" highlight="GTA VI" />
+            <StackedTitle bare title="NOVOS" highlight="PRODUTOS" />
           </div>
 
-          <p className="text-gray-400 text-md font-bold">Acesso os descontos esclusivos GTA VI, Estoque limitado.</p>
+          <p className="text-gray-400 text-md font-bold">Acesso os descontos esclusivos, Estoque limitado.</p>
         </div>
 
 
-        <div className="flex flex-row gap-4 justify-center items-center">
+        <div className="hidden md:flex flex-row gap-4 justify-center items-center">
           {models.map((model, index) => (
             <div className="flex  items-center gap-4 justify-center bg-gray-800 py-1 px-2 rounded-lg border border-gray-600" key={index}>
               <div className="text-white text-2xl">{model.icon}</div>

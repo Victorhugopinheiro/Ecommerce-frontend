@@ -11,9 +11,7 @@ export default function Home() {
         <Categories />
       </div>
       <HomeShowcases />
-      <div className="container mx-auto">
-        <GarantedServices />
-      </div>
+   
     </>
   );
 }

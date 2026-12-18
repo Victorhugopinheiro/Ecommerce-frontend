@@ -6,11 +6,25 @@ import FranchiseStrip from "./FranchiseStrip";
 import GtaSpotlight from "./GtaSpotlight";
 import LastestsCollections from "./LatestCollections";
 import { useHomeShowcase } from "@/hooks/gettingHomeShowcase";
+import bannerChooseYourSideDesktop from "../../../public/chooseYourSideBannerEffect.jpg";
+import bannerChooseYourSideMobile from "../../../public/bannerChooseYourSideMobile.jpg";
+import bannerHarryPotterDesktop from "../../../public/HarryPottemBannerGemini.jpeg";
+import bannerHarryPotterMobile from "../../../public/harryPotterBannerMobile.jpeg";
 
 export function HomeShowcases() {
+
+
+    const DcandMarvelBanner = {
+        desktop: bannerChooseYourSideDesktop.src,
+        mobile: bannerChooseYourSideMobile.src,
+    }
+    const harryPotterBanner = {
+        desktop: bannerHarryPotterDesktop.src,
+        mobile: bannerHarryPotterMobile.src,
+    }
     const { data, isPending, isError } = useHomeShowcase();
 
-   
+
 
     useEffect(() => {
         if (isError) {
@@ -22,8 +36,10 @@ export function HomeShowcases() {
         return null;
     }
 
-    const hasFranchiseStrip = data.marvel.length > 0 || data.dc.length > 0;
-
+    const marvelAndDc = data.marvelandDC?.length && data.marvelandDC.length > 0;
+    const harryPotter = data.harryPotter?.length && data.harryPotter.length > 0;
+    console.log(data.latest);
+    console.log(data)
     return (
         <>
             {data.bestsellers.length > 0 ? (
@@ -31,13 +47,18 @@ export function HomeShowcases() {
                     <LastestsCollections products={data.bestsellers} />
                 </div>
             ) : null}
-            {data.gtaVi.length > 0 ? <GtaSpotlight products={data.gtaVi} /> : null}
-            {hasFranchiseStrip ? (
+
+            {harryPotter ? <FranchiseStrip bannerDesktop={harryPotterBanner.desktop} bannerMobile={harryPotterBanner.mobile} title="Entre no mundo de Harry Potter: Produtos mágicos para fãs de todas as idades!
+" products={data.harryPotter || []} /> : null}
+            {marvelAndDc ? (
                 <>
-                    <FranchiseStrip title="Universo Marvel & DC: Produtos para fãs de verdade!" products={data.marvel} />
-                    <FranchiseStrip title="DC" products={data.dc} />
+                    <FranchiseStrip bannerDesktop={DcandMarvelBanner.desktop} bannerMobile={DcandMarvelBanner.mobile} title="Universo Marvel & DC: Produtos para fãs de verdade!" products={data.marvelandDC || []} />
+
                 </>
             ) : null}
+
+            
+            {data.latest?.length && data.latest.length > 0 ? <GtaSpotlight products={data.latest || []} /> : null}
         </>
     );
 }

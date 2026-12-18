@@ -10,17 +10,17 @@ export type ShowcaseItem = {
 
 export type HomeShowcase = {
     bestsellers: ShowcaseItem[];
-    gtaVi: ShowcaseItem[];
-    marvel: ShowcaseItem[];
-    dc: ShowcaseItem[];
+    marvelandDC?: ShowcaseItem[];
+    harryPotter?: ShowcaseItem[];
+    latest?: ShowcaseItem[];
 };
 
 type HomeShowcaseResponse = {
     success?: boolean;
     bestsellers?: unknown;
-    gtaVi?: unknown;
-    marvel?: unknown;
-    dc?: unknown;
+    marvelandDC?: unknown;
+    harryPotter?: unknown;
+    latest?: unknown;
 };
 
 function readShowcaseList(value: unknown): ShowcaseItem[] {
@@ -72,9 +72,9 @@ function readShowcase(data: HomeShowcaseResponse): HomeShowcase {
 
     return {
         bestsellers: readShowcaseList(data.bestsellers),
-        gtaVi: readShowcaseList(data.gtaVi),
-        marvel: readShowcaseList(data.marvel),
-        dc: readShowcaseList(data.dc),
+        marvelandDC: readShowcaseList(data.marvelandDC),
+        harryPotter: readShowcaseList(data.harryPotter),
+        latest: readShowcaseList(data.latest),
     };
 }
 
