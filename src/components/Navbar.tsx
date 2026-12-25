@@ -16,16 +16,8 @@ import Image from 'next/image'
 import { AccountMenuDialog } from '@/components/account-menu-dialog'
 import { LoginIconButton } from '@/components/login-dialog'
 import { CartSheet } from '@/components/cart/cart-sheet'
-const categoryMenus = [
-    {
-        label: 'COLEÇÃO',
-        category: 'Men',
-    }
-]
-
 const categoryLinks = [
     { label: 'Todos produtos', to: '/collection' },
-   
 ]
 
 const Navbar = () => {
