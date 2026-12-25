@@ -96,7 +96,7 @@ function Footer() {
 
             <div className='relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-[5vh] md:px-[2vh]  lg:px-[8vh] lg:py-14'>
                 <h2 className='text-center text-3xl font-semibold uppercase tracking-tight text-gold sm:text-4xl lg:text-[3.2rem]'>
-                    A MARCA MAIS PRESENTE NAS PISTAS
+                    CAVERNA DO NERD
                 </h2>
 
                 <div className='mt-10 border-t border-white/10 pt-8 lg:pt-10'>
@@ -171,7 +171,7 @@ function Footer() {
 
                     <div className='hidden lg:grid lg:grid-cols-[240px_1px_minmax(0,1fr)] lg:gap-10'>
                         <div className='flex flex-col items-start gap-10 pt-4'>
-                           <h2 className='text-2xl font-semibold tracking-tight text-gold'>CAVERNA DO NERD</h2>
+                           <h2 className='text-2xl font-semibold tracking-tight text-search'>Nossas Redes</h2>
 
                             <div className='flex items-center gap-3'>
                                 <button
