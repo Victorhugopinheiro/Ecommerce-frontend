@@ -46,7 +46,7 @@ export default function GtaSpotlight({ products }: { products: ShowcaseItem[] })
             <StackedTitle bare title="NOVOS" highlight="PRODUTOS" />
           </div>
 
-          <p className="text-gray-400 text-md font-bold">Acesso os descontos esclusivos, Estoque limitado.</p>
+          <p className="text-gray-400 text-md font-bold">Acesse os descontos exclusivos e estoque limitado.</p>
         </div>
 
 
