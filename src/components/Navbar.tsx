@@ -25,10 +25,7 @@ const categoryMenus = [
 
 const categoryLinks = [
     { label: 'Todos produtos', to: '/collection' },
-    ...categoryMenus.map((menu) => ({
-        label: menu.label,
-        to: `/collection?category=${menu.category}`,
-    })),
+   
 ]
 
 const Navbar = () => {
