@@ -39,7 +39,7 @@ function BrandsColletions({ brand }: { brand: Brand }) {
                 {brand.products.map((product) => (
                     <ImgModel
                         key={product._id}
-                        url={product.image[0]}
+                        url={product.image?.[0]}
                         title={product.name}
                         price={String(product.price)}
                         currency={currency}
