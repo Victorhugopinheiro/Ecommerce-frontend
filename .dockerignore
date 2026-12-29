@@ -1,0 +1,19 @@
+# Your local .env points to localhost. It must not reach the build.
+.env
+.env.*
+
+# Rebuilt inside the image
+node_modules
+.next
+*.tsbuildinfo
+
+# Not needed to build the site
+.git
+.husky
+.claude
+.agents
+.cursor
+docs
+*.md
+Untitled
+Dockerfile
